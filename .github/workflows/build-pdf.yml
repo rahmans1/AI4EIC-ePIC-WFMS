@@ -1,0 +1,45 @@
+name: Build PDF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdf
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile main.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+
+      - name: Keep the PDF as a run artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: main-pdf
+          path: main.pdf
+
+      - name: Publish the PDF to the pdf branch
+        run: |
+          src_sha="$(git rev-parse --short HEAD)"
+          mkdir -p /tmp/out && cp main.pdf /tmp/out/main.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan pdf-build
+          git rm -rq --cached .
+          git clean -fdq -e /tmp/out
+          cp /tmp/out/main.pdf main.pdf
+          printf '# Compiled deck\n\nBuilt from main at %s.\n\n[main.pdf](main.pdf)\n' "$src_sha" > README.md
+          git add main.pdf README.md
+          git commit -qm "PDF built from main ${src_sha}"
+          git push -f origin pdf-build:pdf
