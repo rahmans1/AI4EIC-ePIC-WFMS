@@ -154,11 +154,13 @@
   \node[warm=3.9cm, minimum height=1.9cm] (h) at (5.2,0) {{\scriptsize\bfseries\color{amberdk}A PERSON DECIDES}\\[2pt]\head{Approves}or denies; decides what is ready, its priority, any rerun};
   \node[box=3.9cm, minimum height=1.9cm] (c) at (10.4,0) {\kick{CODE ACTS}\head{Executes}the operations agent holds the credentials, runs and verifies};
   \draw[arr] (a) -- (h); \draw[arr] (h) -- (c);
-  \node[fill=ink, rounded corners=4pt, text width=6.1cm, inner sep=8pt, text=paper, font=\small] at (1.95,-2.25) {\textbf{\color{mint}Shadow mode first:} new automation records what it would do; switched on once checked.};
-  \node[fill=ink, rounded corners=4pt, text width=6.1cm, inner sep=8pt, text=paper, font=\small] at (8.45,-2.25) {\textbf{\color{mint}Everything logged:} every action, who authorized it, and the model and prompt behind it.};
+  \node[font=\scriptsize\bfseries, text=teal, anchor=west] at (-2.0,-1.55) {TESTED BEFORE PRODUCTION, ON TEST PATHS ONLY};
+  \node[box=3.9cm, minimum height=1.55cm, anchor=north, font=\scriptsize] at (0,-1.8) {\head{Site canary}a small probe job on every queue; its result feeds the queue's health check};
+  \node[box=3.9cm, minimum height=1.55cm, anchor=north, font=\scriptsize] at (5.2,-1.8) {\head{Payload canary}one real job of a task runs a pull request's payload; proves the change before merge};
+  \node[box=3.9cm, minimum height=1.55cm, anchor=north, font=\scriptsize] at (10.4,-1.8) {\head{Trial task}a \texttt{.trial} copy of a new task writes to \texttt{TEST/trial}; kept out of production metrics};
 \end{tikzpicture}}\\[10pt]
-\raggedright{\small\color{muted}Bounded exception: the watcher may take small, reversible steps itself, such as pausing a failing task.}
-\note{(80 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal, an exact and validated action. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. A deterministic procedure then executes: the production operations agent, the only holder of production credentials. New automation runs in shadow first, and every action and its authorization is logged. One bounded exception: the watcher can take small reversible steps, like pausing a task in a failure cascade.}
+\raggedright{\scriptsize\color{muted}Every action is logged with who authorized it, and every model output with its model and prompt. Bounded exception: the watcher may pause a failing task itself.}
+\note{(80 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal, an exact and validated action. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. The production operations agent, the only holder of production credentials, then executes and verifies. Changes are proven before they reach production, on test paths only. Site canaries are small probe jobs on every queue, and their results feed each queue's health. A payload canary runs one real job of a task with a pull request's payload; for example the Manitoba token upload change was proven this way on Grex on 1 December before merge. A trial task is a .trial copy of a new production task that writes to a TEST area and is kept out of production metrics; Lancaster's storage was proven with one before it took production work. Every action is logged with who authorized it. One bounded exception: the watcher can pause a task in a failure cascade on its own.}
 \end{frame}
 
 % ======================================================= 5 overview
@@ -336,13 +338,13 @@
 \begin{tikzpicture}
   \node[cardx=4.3cm] at (0,0) {\kick{1}Code supplies the facts; the model supplies the judgment};
   \node[cardx=4.3cm] at (5,0) {\kick{2}Agents read through deterministic tools, never raw systems};
-  \node[cardx=4.3cm] at (10,0) {\kick{3}Shadow first, then switch on};
+  \node[cardx=4.3cm] at (10,0) {\kick{3}Prove changes on canaries and trials first};
   \node[cardx=4.3cm] at (0,-2.3) {\kick{4}One log for every person, program and agent};
   \node[cardx=4.3cm] at (5,-2.3) {\kick{5}Docs are the agents' memory};
   \node[cardx=4.3cm, fill=amberpale] at (10,-2.3) {{\scriptsize\bfseries\color{amberdk}NEXT}\\[2pt]alarm responder; multimodal review of validation plots};
 \end{tikzpicture}}\\[16pt]
 \raggedright{\scriptsize\color{tealpale}epic-wfms-docs.readthedocs.io \textperiodcentered{} epic-devcloud.org/prod}
-\note{(60 s) Lessons: let code supply the facts and the model the judgment; give agents deterministic tools, not raw access; run new automation in shadow first; keep one log for every action; and treat docs as the agents' memory. Next: an LLM responder that diagnoses each new alarm and proposes a remedy, and multimodal review of physics validation plots. Thank you.}
+\note{(60 s) Lessons: let code supply the facts and the model the judgment; give agents deterministic tools, not raw access; prove changes on canaries and trial tasks before production; keep one log for every action; and treat docs as the agents' memory. Next: an LLM responder that diagnoses each new alarm and proposes a remedy, and multimodal review of physics validation plots. Thank you.}
 \end{frame}}
 
 \end{document}
