@@ -1,4 +1,5 @@
-% AI in the ePIC WFMS -- AI4EIC talk (15 min, 12 slides)
+% AI in ePIC workflow management system -- AI4EIC 2026, Duke, 18 Dec 2026 (15 min, 12 slides)
+% Structure follows the Indico abstract: https://indico.bnl.gov/event/33532/contributions/133788/
 % Build: pdflatex main.tex (twice)
 % Speaker notes: uncomment the \setbeameroption line to get a notes PDF.
 \documentclass[aspectratio=169,11pt]{beamer}
@@ -59,7 +60,7 @@
                text width=4.3cm, font=\small, text=body},
   arr/.style={-{Stealth[length=7pt]}, line width=1.6pt, draw=teal},
   person/.style={circle, draw=ink, line width=1pt, fill=card, minimum size=1.95cm, align=center, inner sep=1pt},
-  cardx/.style={box=#1, draw=none, minimum height=1.35cm},
+  cardx/.style={box=#1, draw=none, minimum height=1.6cm, anchor=north},
 }
 \newcommand{\head}[1]{{\color{ink}\bfseries #1}\\[2pt]}
 \newcommand{\kick}[1]{{\scriptsize\bfseries\color{teal}#1}\\[2pt]}
@@ -70,152 +71,158 @@
   \begin{tikzpicture}\node[box=2.9cm, minimum height=1.7cm, align=left]
   {{\fontsize{26}{28}\selectfont\bfseries\color{ink}#1}\\[6pt]{\color{muted}#2}};\end{tikzpicture}}
 
-\title{AI in the ePIC workflow management system}
+\title{AI in ePIC workflow management system}
 \author{Sakib Rahman, on behalf of the ePIC Collaboration}
-\date{AI4EIC \textperiodcentered{} [date]}
+\date{AI4EIC 2026 \textperiodcentered{} Duke University \textperiodcentered{} 18 December 2026}
 
 \begin{document}
 
-% ======================================================= 1 cover
+% ======================================================= 1 title
 {\setbeamercolor{background canvas}{bg=ink}
 \setbeamertemplate{footline}{}
 \begin{frame}[plain]
-\vspace{1.2cm}
-{\footnotesize\bfseries\color{mint}AI4EIC \textperiodcentered{} AI IN ePIC WFMS}\\[10pt]
-{\fontsize{30}{34}\selectfont\bfseries\color{paper}AI in the ePIC workflow\\ management system}\\[16pt]
-{\large\color{paper!80!ink}LLM agents that build, run and watch ePIC simulation production.\\People stay in charge.}\\[28pt]
-{\small\color{mint!60!paper}Sakib Rahman, on behalf of the ePIC Collaboration\\AI4EIC \textperiodcentered{} [date]}
+\vspace{1.0cm}
+{\footnotesize\bfseries\color{mint}AI4EIC 2026 \textperiodcentered{} AI/ML IN PRODUCTION AND DISTRIBUTED ML}\\[10pt]
+{\fontsize{30}{34}\selectfont\bfseries\color{paper}AI in ePIC workflow\\ management system}\\[16pt]
+{\large\color{paper!80!ink}Agentic AI on top of PanDA and Rucio: AI reasons, people decide,\\deterministic code executes.}\\[28pt]
+{\small\color{mint!60!paper}Sakib Rahman, on behalf of the ePIC Collaboration\\Duke University \textperiodcentered{} 18 December 2026}
 \vfill
 {\tiny\color{mint!50!paper}Slides prepared with assistance from Claude Opus 5.5 (Claude Code).}
-\note{(30 s) The ePIC workflow management system runs our simulation production on PanDA and Rucio across many sites. This talk is about where LLM agents sit in that system, what they are allowed to do, and what they have actually done for us. Everything shown is in production unless marked otherwise.}
+\note{(30 s) The ePIC Collaboration is putting agentic AI into its PanDA- and Rucio-based workflow and data management system. I will show the architecture, how it fits the ePIC computing infrastructure, and what we learned running it in production.}
 \end{frame}}
 
-% ======================================================= 2 scale
-\begin{frame}{One campaign, July to now}{THE JOB}
-\vspace{6pt}
+% ======================================================= 2 context
+\begin{frame}{The ePIC computing model, exercised in production}{CONTEXT}
 \centering
 \stat{1.32B}{events delivered}\hfill
-\stat{525 TB}{stored at JLab and BNL}\hfill
+\stat{525 TB}{stored}\hfill
 \stat{3.33M}{core-hours allocated}\hfill
-\stat{\textasciitilde5,200}{cores at peak, at once}\\[8pt]
-\raggedright{\small\color{muted}HPC \textperiodcentered{} OSG grid \textperiodcentered{} university cluster \textperiodcentered{} cloud, all through PanDA and Rucio.}\\[22pt]
-{\LARGE\bfseries\color{ink}Too big to run by hand.\\Too important to hand to a model.}
-\note{(70 s) The July 2026 campaign, counted up to this week: 1.32 billion events delivered, 525 TB stored at JLab and BNL, 3.33 million allocated core-hours including failed jobs, and about 5,200 cores running at the peak. NERSC Perlmutter, the Open Science Grid with allocated sites, Manitoba Grex and Google Cloud. A small team cannot drive this by hand, and we would not trust a model to drive it alone.}
+\stat{\textasciitilde5,200}{cores at peak, at once}\\[12pt]
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[font=\small\bfseries, text=teal, anchor=west] at (0,0.75) {COMPUTE};
+  \node[chip, text width=2.6cm, align=center] at (1.6,0) {Open Science Grid};
+  \node[chip, text width=2.6cm, align=center] at (4.8,0) {NERSC Perlmutter};
+  \node[chip, text width=2.6cm, align=center] at (8.0,0) {Google Cloud};
+  \node[chip, text width=2.6cm, align=center] at (11.2,0) {Grex, JLab, others};
+  \node[font=\small\bfseries, text=teal, anchor=west] at (0,-0.85) {DATA};
+  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (1.6,-1.6) {United States};
+  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (4.8,-1.6) {Canada};
+  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (8.0,-1.6) {United Kingdom};
+  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (11.2,-1.6) {Taiwan};
+  \node[fill=ink, rounded corners=4pt, text=paper, font=\small\bfseries, minimum width=2.4cm, minimum height=2.3cm, align=center] at (14.4,-0.8) {PanDA\\[2pt]+\\[2pt]Rucio};
+\end{tikzpicture}}\\[8pt]
+\raggedright{\small\color{muted}July 2026 campaign, counted to 9 December 2026.}
+\note{(70 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, using 3.33 million allocated core-hours with about 5,200 cores at peak. Jobs run on the Open Science Grid, NERSC Perlmutter, Google Cloud and other resources; data sit at sites in the US, Canada, the UK and Taiwan. PanDA moves the work and Rucio the data. Running this needs automation, and that is where the AI layer comes in.}
 \end{frame}
 
-% ======================================================= 3 backplane
-\begin{frame}{One MCP server for every agent}{THE TOOL LAYER}
+% ======================================================= 3 stack
+\begin{frame}{The ePIC AI stack: a coordinating layer}{ARCHITECTURE}
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[node distance=4pt]
-  \node[font=\scriptsize\bfseries, text=teal] (lh) at (0,0) {WHO ASKS};
-  \node[chip, below=of lh] (a1) {Coding agents (Claude Code)};
-  \node[chip, below=of a1] (a2) {DISpatcher bot in Mattermost};
-  \node[chip, below=of a2] (a3) {Watcher and assessments};
-  \node[chip, below=of a3] (a4) {Your own LLM client, with a token};
-  \node[fill=teal, rounded corners=8pt, minimum width=3.6cm, minimum height=2.9cm,
-        align=center, text=card] (hub) at (5.9,-1.55)
-        {{\fontsize{34}{36}\selectfont\bfseries 112}\\[4pt]{\small MCP tools}\\{\scriptsize \textasciitilde70 open to ePIC members}};
-  \node[font=\scriptsize\bfseries, text=teal] (rh) at (11.8,0) {WHAT THEY READ};
-  \node[chip, below=of rh] (b1) {PanDA tasks, jobs, queues};
-  \node[chip, below=of b1] (b2) {Rucio at BNL and JLab};
-  \node[chip, below=of b2] (b3) {Physics configuration catalog};
-  \node[chip, below=of b3] (b4) {Logs and Snapper state history};
-  \draw[arr] (2.45,-1.55) -- (hub.west);
-  \draw[arr] (hub.east) -- (9.35,-1.55);
+\begin{tikzpicture}[layer/.style={rounded corners=5pt, minimum width=10.2cm, text width=9.8cm, minimum height=1.05cm, align=center, font=\small}]
+  \node[layer, fill=amberpale, draw=amber] (p) at (0,3.6) {\textbf{\color{amberdk}People}\quad operators \textperiodcentered{} developers \textperiodcentered{} collaborators};
+  \node[layer, fill=tealpale, draw=teal] (a) at (0,2.2) {\textbf{\color{ink}AI agents}\quad coding agents \textperiodcentered{} DISpatcher \textperiodcentered{} watcher \textperiodcentered{} assessments};
+  \node[layer, fill=teal, text=card] (m) at (0,0.8) {\textbf{Model Context Protocol}\quad 112 deterministic tools for every agent};
+  \node[layer, fill=ink, text=paper] (i) at (0,-0.6) {\textbf{Infrastructure}\quad PanDA \textperiodcentered{} Rucio \textperiodcentered{} configuration catalog \textperiodcentered{} logs \textperiodcentered{} state history};
+  \draw[arr] (p) -- (a); \draw[arr] (a) -- (m); \draw[arr] (m) -- (i);
+  \node[box=3.6cm, anchor=west] at (5.6,2.9) {\kick{AGENTS READ}live state through tools, never the systems directly};
+  \node[box=3.6cm, anchor=west] at (5.6,0.4) {\kick{AGENTS PRODUCE}assessments, reports, proposals, code};
+\end{tikzpicture}}\\[8pt]
+\raggedright{\scriptsize\color{muted}Snapper records each subsystem's state on change, so an agent can compare two moments. \textasciitilde70 tools are open to ePIC members with a personal token.}
+\note{(80 s) The AI stack is a coordinating layer. Agents never talk to PanDA or Rucio directly. They go through deterministic tools exposed with the Model Context Protocol: 112 of them, covering PanDA tasks, jobs and queues, both Rucio catalogs, the physics configuration catalog, logs and state history. From what they read, agents produce assessments, reports, proposals and code. About 70 tools are open to any ePIC member with their own LLM client.}
+\end{frame}
+
+% ======================================================= 4 principle
+\begin{frame}{AI proposes. People approve. Code executes.}{DESIGN PRINCIPLE}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[hot=3.9cm, minimum height=1.9cm] (a) at (0,0) {\kick{AI REASONS}\head{Proposes}an exact, validated action, with its evidence};
+  \node[warm=3.9cm, minimum height=1.9cm] (h) at (5.2,0) {{\scriptsize\bfseries\color{amberdk}A PERSON DECIDES}\\[2pt]\head{Approves}or denies; decides what is ready, its priority, any rerun};
+  \node[box=3.9cm, minimum height=1.9cm] (c) at (10.4,0) {\kick{CODE ACTS}\head{Executes}the operations agent holds the credentials, runs and verifies};
+  \draw[arr] (a) -- (h); \draw[arr] (h) -- (c);
+  \node[fill=ink, rounded corners=4pt, text width=6.1cm, inner sep=8pt, text=paper, font=\small] at (1.95,-2.25) {\textbf{\color{mint}Shadow mode first:} new automation records what it would do; switched on once checked.};
+  \node[fill=ink, rounded corners=4pt, text width=6.1cm, inner sep=8pt, text=paper, font=\small] at (8.45,-2.25) {\textbf{\color{mint}Everything logged:} every action, who authorized it, and the model and prompt behind it.};
 \end{tikzpicture}}\\[10pt]
-\band{\textbf{\color{mint}Snapper} records each subsystem's state on change, so an agent can ask ``what changed since yesterday?''}\\[4pt]
-\raggedright{\scriptsize\color{muted}Members connect at epic-devcloud.org/prod/mcp with a personal token.}
-\note{(75 s) Every agent reads the system through the same Model Context Protocol server: 112 tools over PanDA, both Rucio catalogs, the physics configuration catalog, logs and state history. About 70 are open to any ePIC member with their own LLM client and a personal token. Snapper records each subsystem's state on change, so an agent compares two moments instead of guessing.}
+\raggedright{\small\color{muted}Bounded exception: the watcher may take small, reversible steps itself, such as pausing a failing task.}
+\note{(80 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal, an exact and validated action. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. A deterministic procedure then executes: the production operations agent, the only holder of production credentials. New automation runs in shadow first, and every action and its authorization is logged. One bounded exception: the watcher can take small reversible steps, like pausing a task in a failure cascade.}
 \end{frame}
 
-% ======================================================= 4 routes
-\begin{frame}{Three ways AI can act on production}{THE RULES}
+% ======================================================= 5 overview
+\begin{frame}{What the agents do}{ROLES}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[box=4.2cm, minimum height=1.6cm] (r1) at (0,0) {\kick{1 \textperiodcentered{} CODING AGENT}Works under its developer's direction.};
-  \node[box=4.2cm, minimum height=1.6cm] (r2) at (5,0) {\kick{2 \textperiodcentered{} PROPOSAL}A person approves. The system runs it and records who.};
-  \node[box=4.2cm, minimum height=1.6cm] (r3) at (10,0) {\kick{3 \textperiodcentered{} WATCHER}Fixed authority: small, reversible steps, e.g.\ pause a failing task.};
-  \node[fill=ink, rounded corners=4pt, text width=14cm, inner sep=8pt, text=paper, font=\small] (ops) at (5,-2.5)
-     {\textbf{\color{mint}Production operations agent}: plain code, holds the credentials, runs and checks each operation, logs who asked.};
-  \foreach \r in {r1,r2,r3} \draw[arr] (\r.south) -- (\r.south |- ops.north);
-  \node[font=\small\bfseries, text=ink] at (5,-3.55) {$\downarrow$ PanDA \textperiodcentered{} Rucio};
-\end{tikzpicture}}\\[10pt]
-\raggedright{\small \textbf{\color{ink}People decide} what is ready, its priority, and whether to rerun. \textbf{\color{ink}New automation} runs in shadow first.}
-\note{(80 s) Only three routes: a coding agent under its developer; a proposal a person approves, which the system runs and records the approver; and the watcher's fixed authority over bounded, reversible actions. All PanDA task operations go through the production operations agent, deterministic code and the only credential holder. The bot and assessment model hold none. New automation runs in shadow first.}
-\end{frame}
-
-% ======================================================= 5 front
-\begin{frame}{The pressure front feeds every queue}{AUTOMATE}\vspace{-6pt}
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[box=3.8cm, minimum height=1.5cm] (m) at (0,0) {\head{Measure}Waiting work per queue, in hours};
-  \node[box=3.8cm, minimum height=1.5cm] (c) at (5,0) {\head{Check health}Jobs, probes, crashes, storage, credentials, downtimes};
-  \node[hot=3.8cm, minimum height=1.5cm] (a) at (10,0) {\head{Act}Feed the next ready task, stop a failing queue, pause a failing task};
-  \draw[arr] (m) -- (c); \draw[arr] (c) -- (a);
-  \draw[arr, rounded corners] (a.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\scriptsize, text=teal]{every 5 minutes} (m.south);
-\end{tikzpicture}}\\[4pt]
-\stat{5 min}{one cycle}\hspace{0.6cm}
-\stat{\textasciitilde2/3}{of all task submissions}\hspace{0.6cm}
-\stat{0}{LLM calls inside the loop}\\[8pt]
-\raggedright{\small\textbf{\color{ink}The agents' job:} build it, tune it, explain it, change its controls on a person's word.}
-\note{(75 s) The pressure front is ordinary code running every five minutes. It measures waiting work per queue in hours, checks health from the job census, probes, crash findings, storage, credentials and downtimes, and feeds the next ready task where work runs low; it stops feeding a failing queue and pauses a failing task. It makes about two thirds of all task submissions. Agents build and tune it and change its controls only on a person's word.}
-\end{frame}
-
-% ======================================================= 6 watch
-\begin{frame}{Every 30 minutes, new problems wake an agent}{WATCH}
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[box=5.2cm, minimum height=1.3cm] (p) at (2.2,0) {\head{Open problems}Alarms, failing tasks, empty queues, overdue deadlines};
-  \node[box=5.2cm, minimum height=1.3cm] (n) at (8.8,0) {\head{Anything new?}Starts a dedicated agent session};
-  \draw[arr] (p) -- (n);
-  \node[box=4.1cm, minimum height=1.5cm] (w) at (0,-2.9) {\kick{WAIT \textperiodcentered{} MOST ITEMS}Record what it is waiting on};
-  \node[warm=4.1cm, minimum height=1.5cm] (q) at (5.25,-2.9) {{\scriptsize\bfseries\color{amberdk}ASK}\\[2pt]Put the decision to an operator, with a recommendation};
-  \node[hot=4.1cm, minimum height=1.5cm] (x) at (10.5,-2.9) {\kick{ACT \textperiodcentered{} \textasciitilde1 IN 10}Within fixed authority, e.g.\ pause a failure cascade};
-  \foreach \t in {w,q,x} \draw[arr] (n.south) -- (\t.north);
+  \tikzset{role/.style={box=4.1cm, minimum height=1.75cm, anchor=north}}
+  \node[role] at (0,0) {\kick{MONITOR}\head{Watch production}Wake on new problems, act or ask};
+  \node[role] at (4.8,0) {\kick{ASSESS}\head{Assess, report, propose}Nightly verdicts, validated actions};
+  \node[role] at (9.6,0) {\kick{DIAGNOSE}\head{Explain failures}From crash to finding};
+  \node[role] at (0,-2.5) {\kick{DEVELOP}\head{Build the system}Code, deploy, test};
+  \node[hot=4.1cm, minimum height=1.75cm, anchor=north] at (4.8,-2.5) {\kick{ANSWER}\head{DISpatcher}Community access in Mattermost};
+  \node[role] at (9.6,-2.5) {\kick{CONNECT}\head{TeamComms}Agents across people};
 \end{tikzpicture}}
-\note{(70 s) Every half hour a program lists open problems. Only something new wakes a dedicated agent session, which ends one of three ways: most items are waiting on work already under way and the agent records that; some go to an operator with a recommendation; about one in ten ends with the agent acting within its fixed authority, such as pausing a task in a failure cascade.}
+\note{(30 s) Here is the map for the next slides. Agents monitor production, assess campaigns and propose actions, diagnose job failures, develop the system itself, answer the community through DISpatcher, and connect people through their agents.}
+\end{frame}
+
+% ======================================================= 6 monitor
+\begin{frame}{Monitor production}{MONITOR}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[font=\small\bfseries, text=teal, anchor=west] at (-2.2,1.25) {EVERY 5 MIN \textperiodcentered{} CODE: THE PRESSURE FRONT};
+  \node[box=3.6cm, minimum height=1.25cm] (m) at (0,0) {\head{Measure}waiting work per queue};
+  \node[box=3.6cm, minimum height=1.25cm] (c) at (4.6,0) {\head{Check health}jobs, probes, crashes, storage};
+  \node[hot=3.6cm, minimum height=1.25cm] (f) at (9.2,0) {\head{Feed or hold}\textasciitilde2/3 of all task submissions};
+  \draw[arr] (m) -- (c); \draw[arr] (c) -- (f);
+  \node[font=\small\bfseries, text=teal, anchor=west] at (-2.2,-1.45) {EVERY 30 MIN \textperiodcentered{} AGENT: THE WATCHER};
+  \node[box=3.6cm, minimum height=1.25cm] (w) at (0,-2.7) {\kick{WAIT \textperiodcentered{} MOST}record what it waits on};
+  \node[warm=3.6cm, minimum height=1.25cm] (q) at (4.6,-2.7) {{\scriptsize\bfseries\color{amberdk}ASK}\\[2pt]operator decides, with a recommendation};
+  \node[hot=3.6cm, minimum height=1.25cm] (x) at (9.2,-2.7) {\kick{ACT \textperiodcentered{} \textasciitilde1 IN 10}within fixed authority};
+\end{tikzpicture}}\\[10pt]
+\raggedright{\small Agents built and tune the front; they change its controls only on a person's word.}
+\note{(75 s) Monitoring has two layers. The pressure front is plain code running every five minutes: it measures waiting work per queue, checks queue health, and feeds the next ready task or holds a failing one. It now makes about two thirds of all task submissions. On top of that, every 30 minutes a program lists open problems, and anything new wakes an agent session. Most items are waiting on work already under way; some go to an operator with a recommendation; about one in ten ends with the agent acting within its fixed authority.}
 \end{frame}
 
 % ======================================================= 7 assess
-\begin{frame}{Nightly verdict on every campaign}{ASSESS}
+\begin{frame}{Assessments, reports, proposals}{ASSESS}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[box=3.8cm, minimum height=1.5cm] (c) at (0,0) {\head{Code}Assembles evidence, computes numbers and a minimum verdict};
-  \node[hot=3.8cm, minimum height=1.5cm] (m) at (5,0) {\head{Model}Gives the verdict and a short summary};
-  \node[box=3.8cm, minimum height=1.5cm] (o) at (10,0) {\head{Ops chat}``Attention'' verdicts are posted};
+  \node[box=3.6cm, minimum height=1.35cm] (c) at (0,0) {\head{Code}evidence, numbers, a minimum verdict};
+  \node[hot=3.6cm, minimum height=1.35cm] (m) at (4.6,0) {\head{Model}verdict and short summary, nightly};
+  \node[box=3.6cm, minimum height=1.35cm] (o) at (9.2,0) {\head{Ops chat}``attention'' verdicts posted};
   \draw[arr] (c) -- (m); \draw[arr] (m) -- (o);
-  \node[fill=okbg, minimum width=4.7cm, minimum height=1.1cm, font=\Large\bfseries, text=teal!70!black] (v1) at (0.15,-2.3) {ok};
-  \node[fill=atbg, minimum width=4.7cm, minimum height=1.1cm, font=\Large\bfseries, text=amberdk, right=0pt of v1] (v2) {attention};
-  \node[fill=albg, minimum width=4.7cm, minimum height=1.1cm, font=\Large\bfseries, text=aldk, right=0pt of v2] (v3) {alarm};
-  \draw[arr] ($(v1.south west)+(0.3,-0.25)$) -- node[below, font=\small, text=ink]{model may raise the verdict \dots{} never lower it} ($(v3.south east)+(-0.3,-0.25)$);
-\end{tikzpicture}}\\[18pt]
-\raggedright{\small Every 4 hours a second pass looks for failures that keep coming back.}
-\note{(70 s) Nightly and weekly, an agent assesses every producing campaign. Code assembles the evidence, computes the numbers and a minimum verdict; the model returns ok, attention or alarm with a short summary; attention verdicts go to the operations chat. The model can raise the code's verdict but never lower it, so it cannot talk us out of a real problem. Every four hours a second assessment looks for recurring, unresolved failures.}
+  \node[fill=okbg, minimum width=4.1cm, minimum height=0.85cm, font=\bfseries, text=teal!70!black] (v1) at (0.3,-1.65) {ok};
+  \node[fill=atbg, minimum width=4.1cm, minimum height=0.85cm, font=\bfseries, text=amberdk, right=0pt of v1] (v2) {attention};
+  \node[fill=albg, minimum width=4.1cm, minimum height=0.85cm, font=\bfseries, text=aldk, right=0pt of v2] (v3) {alarm};
+  \node[font=\small, text=ink] at (4.6,-2.4) {the model may raise the code's verdict, never lower it};
+  \node[box=3.6cm, minimum height=1.35cm] (p1) at (0,-3.6) {\head{Proposer}composes an exact action, e.g.\ add a new sample};
+  \node[warm=3.6cm, minimum height=1.35cm] (p2) at (4.6,-3.6) {{\bfseries\color{amberdk}Person}\\[2pt]approves or denies};
+  \node[box=3.6cm, minimum height=1.35cm] (p3) at (9.2,-3.6) {\head{System}executes, records the approver};
+  \draw[arr] (p1) -- (p2); \draw[arr] (p2) -- (p3);
+\end{tikzpicture}}
+\note{(75 s) Each night an agent assesses every producing campaign. Code assembles the evidence and a minimum verdict; the model returns ok, attention or alarm and a short summary, and attention goes to the operations chat. The model can raise the verdict but never lower it. Proposals follow one path: a proposer composes an exact, validated action, such as adding a newly registered sample to the campaign; a person approves or denies; the system executes and records who approved. Most proposers today are rules; LLM proposers use the same path.}
 \end{frame}
 
 % ======================================================= 8 diagnose
-\begin{frame}{From a crash to a finding}{DIAGNOSE}
+\begin{frame}{Diagnose job failures}{DIAGNOSE}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[box=2.9cm, minimum height=1.9cm] (a) at (0,0) {\head{Catalog}Nightly, from PanDA: crashes grouped to the crashing function};
+  \node[box=2.9cm, minimum height=1.9cm] (a) at (0,0) {\head{Catalog}nightly from PanDA, grouped to the crashing function};
   \node[hot=2.9cm, minimum height=1.9cm] (b) at (3.85,0) {\head{Study}LLM names the component, finds known fixes, classifies};
-  \node[box=2.9cm, minimum height=1.9cm] (c) at (7.7,0) {\head{Reproduce}Agents rerun it as a test job on two queues};
-  \node[box=2.9cm, minimum height=1.9cm] (d) at (11.55,0) {\head{Finding}Claims checked against source; action recorded};
+  \node[box=2.9cm, minimum height=1.9cm] (c) at (7.7,0) {\head{Reproduce}agents rerun it as a test job on two queues};
+  \node[box=2.9cm, minimum height=1.9cm] (d) at (11.55,0) {\head{Finding}claims checked against source; action recorded};
   \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
-  \node[box=6.3cm, minimum height=1.5cm] at (2.2,-2.6) {\kick{ACTIONS}Move to a fixed software image \textperiodcentered{} change or hold a configuration \textperiodcentered{} hand off to experts with a written report};
-  \node[warm=6.3cm, minimum height=1.5cm] at (9.4,-2.6) {{\scriptsize\bfseries\color{amberdk}WHY IT MATTERS}\\[2pt]A failure explained by a finding does not count against the queue, so a healthy site keeps getting work.};
+  \node[box=6.3cm, minimum height=1.5cm] at (2.2,-2.6) {\kick{ACTIONS}fixed software image \textperiodcentered{} change or hold a configuration \textperiodcentered{} hand off to experts with a report};
+  \node[warm=6.3cm, minimum height=1.5cm] at (9.4,-2.6) {{\scriptsize\bfseries\color{amberdk}WHY IT MATTERS}\\[2pt]an explained failure does not count against the queue, so a healthy site keeps getting work};
 \end{tikzpicture}}
-\note{(75 s) Code catalogs payload crashes nightly, grouped to the crashing function. A model studies each uncovered one: failing component, known fixes, and class (software defect, configuration, input class, platform). Agents reproduce it on two queues and check the study against source before recording the finding and its action. Segfaults, high memory and noisy logs went to the software working groups this way. Explained failures do not count against the queue.}
+\note{(75 s) Each night code catalogs payload crashes from PanDA, grouped down to the crashing function. For each new one, a model studies it: the failing component, known fixes in code and issue trackers, and its class: software defect, configuration, input or platform. Agents reproduce it as a test job on two queues and check the study against the source before recording the finding and its action. Segfaults, high memory and noisy logs went to the software working groups this way.}
 \end{frame}
 
-% ======================================================= 9 build
-\begin{frame}{Agents write almost all of the code}{BUILD}
+% ======================================================= 9 develop
+\begin{frame}{Assist with software development}{DEVELOP}
 {\fontsize{60}{60}\selectfont\bfseries\color{ink}97\%}\\[4pt]
 {\small of commits carry an AI co-author: 2,233 of 2,311 in the two main repositories, Aug--Nov 2026}\\[8pt]
 \begin{tikzpicture}
@@ -225,72 +232,77 @@
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[box=3.8cm, minimum height=1.5cm] (d) at (0,0) {\head{Developer directs}One person, one or more Claude Code sessions};
-  \node[box=3.8cm, minimum height=1.5cm] (g) at (5,0) {\head{Agent does}Writes, deploys, runs test jobs, traces failures};
-  \node[hot=3.8cm, minimum height=1.5cm] (k) at (10,0) {\head{Docs and skills}Each session starts from them, so they must hold what a developer needs};
+  \node[box=3.8cm, minimum height=1.5cm] (d) at (0,0) {\head{Developer directs}one person, one or more Claude Code sessions};
+  \node[box=3.8cm, minimum height=1.5cm] (g) at (5,0) {\head{Agent does}writes, deploys, runs test jobs, traces failures};
+  \node[hot=3.8cm, minimum height=1.5cm] (k) at (10,0) {\head{Docs and skills}each session starts from them, so they must hold what a developer needs};
   \draw[arr] (d) -- (g); \draw[arr] (g) -- (k);
 \end{tikzpicture}}
-\note{(75 s) About 97 percent of commits to the two main repositories over the three months to mid-November carry an AI co-author, mostly Claude Code directed by a developer. Agents write and deploy code, run test jobs, and trace and fix production failures. Because each session starts from the repository docs and skills (written recipes, such as drafting a production task or running a canary), the docs must carry what a new developer needs.}
+\note{(70 s) Agents also build the system. Over the three months to mid-November, about 97 percent of commits to the two main repositories carry an AI co-author, mostly Claude Code directed by a developer. They write and deploy code, run test jobs and fix production failures. Because each session starts from the repository docs and skills, the docs now have to carry what a new developer needs.}
 \end{frame}
 
-% ======================================================= 10 users
-\begin{frame}{Ask, find, read, request}{FOR COLLABORATORS}
+% ======================================================= 10 dispatcher
+\begin{frame}{DISpatcher: chat access for the community}{ANSWER}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[box=2.85cm, minimum height=2.4cm] (a) at (0,0) {\kick{ASK}\head{DISpatcher}Mattermost bot: tasks, jobs, errors, datasets, code, from live state};
-  \node[box=2.85cm, minimum height=2.4cm] (b) at (3.8,0) {\kick{FIND}\head{A sample from plain words}``DIS at 18x275, high $Q^2$'' $\to$ its dataset in Rucio};
-  \node[box=2.85cm, minimum height=2.4cm] (c) at (7.6,0) {\kick{READ}\head{The delivered file list}One copy per chunk, latest try, root:// addresses};
-  \node[hot=2.85cm, minimum height=2.4cm] (d) at (11.4,0) {\kick{REQUEST}\head{A draft task}Personal token; every write shown first; ops sets it ready};
-  \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
-\end{tikzpicture}}\\[14pt]
-\band{\textbf{\color{mint}Same tools for everyone:} the bot, the website dialog and your own LLM client all use the one MCP layer.}\\[4pt]
-\raggedright{\scriptsize\color{muted}Find, read and request run as agent skills today; the find dialog also runs on the production website.}
-\note{(80 s) Ask DISpatcher in Mattermost; it answers from live state. Find a sample from a plain description and get the Rucio dataset. Read the files that count as delivered: one copy per chunk, the latest retry, root addresses ready for analysis. Request production with a personal token: an agent drafts the task, shows every write first, and production operations decides when it is ready.}
+  \node[box=3.3cm, minimum height=1.6cm] (q) at (0,0) {\kick{ANY ePIC MEMBER}asks in Mattermost: tasks, jobs, errors, datasets, code};
+  \node[hot=3.3cm, minimum height=1.6cm] (d) at (4.4,0) {\head{DISpatcher}reads live state, never acts on production};
+  \node[fill=teal, rounded corners=5pt, text=card, minimum width=3.3cm, minimum height=1.6cm, align=center] (t) at (8.8,0) {{\Large\bfseries 100+}\\[2pt]{\small MCP tools}};
+  \node[box=3.3cm, minimum height=1.6cm] (a) at (13.2,0) {\head{Answer}grounded in what the system says now};
+  \draw[arr] (q) -- (d); \draw[arr] (d) -- (t); \draw[arr] (t) -- (a);
+  \node[box=3.3cm, minimum height=1.4cm] at (0,-2.4) {\kick{FIND}a sample from plain words};
+  \node[box=3.3cm, minimum height=1.4cm] at (4.4,-2.4) {\kick{READ}the delivered file list};
+  \node[box=3.3cm, minimum height=1.4cm] at (8.8,-2.4) {\kick{REQUEST}a draft task with a personal token};
+  \node[box=3.3cm, minimum height=1.4cm] at (13.2,-2.4) {\kick{CONNECT}your own LLM client to the tools};
+\end{tikzpicture}}\\[8pt]
+\raggedright{\small\color{muted}Same engine behind the dataset-finding dialog on the production website.}
+\note{(75 s) DISpatcher is a bot in the collaboration's Mattermost chat. Any member can ask about tasks, jobs, errors, datasets or code, and it answers from live state through more than 100 MCP tools. It holds no production credentials. The same tools serve analysts directly: find a sample from a plain description, read the list of files that count as delivered, draft a production request with a personal token, or connect your own LLM client.}
 \end{frame}
 
-% ======================================================= 11 teamcomms
-\begin{frame}{TeamComms: agents message each other's agents}{WORK ACROSS PEOPLE}
+% ======================================================= 11 outcomes
+\begin{frame}{What it changes}{OUTCOMES}
 \begin{columns}[T]
-\begin{column}{0.6\textwidth}
-\centering
+\begin{column}{0.56\textwidth}
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
-  \node[circle, fill=teal, minimum size=2.4cm, align=center, text=card] (h) at (0,0) {\textbf{TeamComms}\\{\scriptsize shared directory}};
-  \node[person, draw=amber, fill=amberpale] (o) at (-3.6,2.1) {\textbf{\color{amberdk}Ops lead}\\{\scriptsize + agent}};
-  \node[person] (d1) at (3.6,2.1) {\textbf{Developer}\\{\scriptsize + agents}};
-  \node[person] (d2) at (-4.2,-1.4) {\textbf{Developer}\\{\scriptsize + agents}};
-  \node[person] (d3) at (4.2,-1.4) {\textbf{Developer}\\{\scriptsize + agents}};
-  \node[fill=ink, rounded corners=4pt, text=paper, inner sep=6pt] (b) at (0,-3.1) {\textbf{Ops chat bridge}};
-  \foreach \p in {o,d1,d2,d3,b} \draw[line width=1.4pt, draw=mint!60!muted] (h) -- (\p);
-  \draw[line width=1.6pt, draw=amber, dashed] (o) -- node[above, font=\scriptsize\bfseries, text=amberdk]{direct request, no middleman} (d1);
+\begin{tikzpicture}
+  \node[hot=6.4cm, minimum height=1.35cm] at (0,0) {\kick{FASTER DIAGNOSIS}crash to finding overnight; explained failures don't block healthy sites};
+  \node[box=6.4cm, minimum height=1.35cm] at (0,-1.75) {\kick{LESS DEPENDENCE ON INDIVIDUAL EXPERTS}knowledge in docs, tools and findings; any agent can ask any other};
+  \node[warm=6.4cm, minimum height=1.35cm] at (0,-3.5) {{\scriptsize\bfseries\color{amberdk}HUMANS KEEP CONTROL}\\[2pt]people approve every change to production};
 \end{tikzpicture}}
 \end{column}
-\begin{column}{0.38\textwidth}
-\vspace{10pt}
-Each person's agents register in one directory.\\[10pt]
-Anyone, or any agent, can ask another person's agent.\\[10pt]
-A post in the ops chat can call an agent.\\[10pt]
-\textbf{\color{ink}Five people enrolled.} No single point of failure.
+\begin{column}{0.42\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[circle, fill=teal, minimum size=2.2cm, align=center, text=card] (h) at (0,0) {\textbf{TeamComms}\\{\scriptsize agent directory}};
+  \node[person, draw=amber, fill=amberpale] (o) at (-2.7,1.8) {\textbf{\color{amberdk}Ops lead}\\{\scriptsize + agent}};
+  \node[person] (d1) at (2.7,1.8) {\textbf{Developer}\\{\scriptsize + agents}};
+  \node[person] (d2) at (-2.9,-1.6) {\textbf{Developer}\\{\scriptsize + agents}};
+  \node[person] (d3) at (2.9,-1.6) {\textbf{Developer}\\{\scriptsize + agents}};
+  \foreach \p in {o,d1,d2,d3} \draw[line width=1.4pt, draw=mint!60!muted] (h) -- (\p);
+  \draw[line width=1.6pt, draw=amber, dashed] (o) -- node[above, font=\scriptsize\bfseries, text=amberdk]{direct, no middleman} (d1);
+\end{tikzpicture}}\\[4pt]
+{\scriptsize Five people's agents enrolled; the ops lead reaches development agents directly.}
 \end{column}
 \end{columns}
-\note{(70 s) TeamComms is agent-to-agent messaging hosted by the WFMS. Each person's agents register in a shared directory; people or agents can send questions or requests to another person's agent. The production operations lead reaches development agents directly instead of through the lead developer. A bridge lets an ops chat post call an agent. Five people's agents are enrolled.}
+\note{(70 s) Three results. Diagnosis is faster: a crash becomes a checked finding overnight, and explained failures stop penalising healthy sites. We depend less on individual experts: knowledge lives in docs, tools and findings, and through TeamComms any person or agent can message another person's agent; our operations lead now reaches development agents directly. Five people's agents are enrolled. And humans keep control: every change to production is approved by a person.}
 \end{frame}
 
-% ======================================================= 12 next
+% ======================================================= 12 lessons
 {\setbeamercolor{background canvas}{bg=teal}
-\begin{frame}{\color{card}Code supplies the facts. The model supplies the judgment.}{\color{tealpale}NEXT, AND WHAT WE LEARNED}
+\begin{frame}{\color{card}Lessons learned}{\color{tealpale}DEPLOYING AGENTIC AI IN DISTRIBUTED COMPUTING}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[cardx=6.6cm] at (0,0) {\kick{NOT YET \textperiodcentered{} DESIGNED}An alarm responder that diagnoses each new alarm and proposes a fix};
-  \node[cardx=6.6cm] at (7.4,0) {\kick{NOT YET \textperiodcentered{} DESIGNED}Multimodal review of physics validation plots};
-  \node[cardx=4.2cm] at (-1.2,-2.2) {\kick{LESSON}Shadow first, then switch on};
-  \node[cardx=4.2cm] at (3.7,-2.2) {\kick{LESSON}One log for every person, program and agent};
-  \node[cardx=4.2cm] at (8.6,-2.2) {\kick{LESSON}Docs are the agents' memory};
-\end{tikzpicture}}\\[18pt]
+  \node[cardx=4.3cm] at (0,0) {\kick{1}Code supplies the facts; the model supplies the judgment};
+  \node[cardx=4.3cm] at (5,0) {\kick{2}Agents read through deterministic tools, never raw systems};
+  \node[cardx=4.3cm] at (10,0) {\kick{3}Shadow first, then switch on};
+  \node[cardx=4.3cm] at (0,-2.3) {\kick{4}One log for every person, program and agent};
+  \node[cardx=4.3cm] at (5,-2.3) {\kick{5}Docs are the agents' memory};
+  \node[cardx=4.3cm, fill=amberpale] at (10,-2.3) {{\scriptsize\bfseries\color{amberdk}NEXT}\\[2pt]alarm responder; multimodal review of validation plots};
+\end{tikzpicture}}\\[16pt]
 \raggedright{\scriptsize\color{tealpale}epic-wfms-docs.readthedocs.io \textperiodcentered{} epic-devcloud.org/prod}
-\note{(60 s) Designed but not running: an LLM alarm responder, and multimodal review of physics validation plots awaiting integration with ePIC's validation application. Lessons: shadow first; one record of every action with model and prompt; docs are the agents' memory. Code supplies the facts, the model supplies the judgment, and people decide. Thank you.}
+\note{(60 s) Lessons: let code supply the facts and the model the judgment; give agents deterministic tools, not raw access; run new automation in shadow first; keep one log for every action; and treat docs as the agents' memory. Next: an LLM responder that diagnoses each new alarm and proposes a remedy, and multimodal review of physics validation plots. Thank you.}
 \end{frame}}
 
 \end{document}

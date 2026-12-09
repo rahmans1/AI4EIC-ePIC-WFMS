@@ -13,17 +13,17 @@ body:
       label: Slide
       options:
         - "1 · Title"
-        - "2 · One campaign, July to now"
-        - "3 · One MCP server for every agent"
-        - "4 · Three ways AI can act on production"
-        - "5 · The pressure front feeds every queue"
-        - "6 · Every 30 minutes, new problems wake an agent"
-        - "7 · Nightly verdict on every campaign"
-        - "8 · From a crash to a finding"
-        - "9 · Agents write almost all of the code"
-        - "10 · Ask, find, read, request"
-        - "11 · TeamComms"
-        - "12 · Code supplies the facts. The model supplies the judgment."
+        - "2 · The ePIC computing model, exercised in production"
+        - "3 · The ePIC AI stack: a coordinating layer"
+        - "4 · AI proposes. People approve. Code executes."
+        - "5 · What the agents do"
+        - "6 · Monitor production"
+        - "7 · Assessments, reports, proposals"
+        - "8 · Diagnose job failures"
+        - "9 · Assist with software development"
+        - "10 · DISpatcher: chat access for the community"
+        - "11 · What it changes"
+        - "12 · Lessons learned"
         - "Whole deck"
     validations:
       required: true
