@@ -333,23 +333,49 @@
 \note{(80 s) Agents also build the system. Over the three months to mid-November, about 97 percent of commits to the two main repositories carry an AI co-author, mostly Claude Code directed by a developer. They write and deploy code, run test jobs and trace production failures. Each session starts from the repository docs and skills, so the docs must carry what a new developer needs. Every change is proven before production, on test paths only. Site canaries are small probe jobs on every queue, and their results feed each queue's health. A payload canary runs one real job of a task with a pull request's payload; the Manitoba token upload change was proven this way on Grex on 1 December before merge. A trial task is a .trial copy of a new production task that writes to a TEST area and is kept out of production metrics; Lancaster's storage was proven with one before it took production work.}
 \end{frame}
 
-% ======================================================= 10 dispatcher
-\begin{frame}{DISpatcher: chat access for the community}{ANSWER}
+% ======================================================= 10 users
+\begin{frame}{For collaborators: find data, see what was delivered}{USERS}
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[box=3.3cm, minimum height=1.6cm] (q) at (0,0) {\kick{ANY ePIC MEMBER}asks in Mattermost: tasks, jobs, errors, datasets, code};
-  \node[hot=3.3cm, minimum height=1.6cm] (d) at (4.4,0) {\head{DISpatcher}reads live state, never acts on production};
-  \node[fill=teal, rounded corners=5pt, text=card, minimum width=3.3cm, minimum height=1.6cm, align=center] (t) at (8.8,0) {{\Large\bfseries 100+}\\[2pt]{\small MCP tools}};
-  \node[box=3.3cm, minimum height=1.6cm] (a) at (13.2,0) {\head{Answer}grounded in what the system says now};
-  \draw[arr] (q) -- (d); \draw[arr] (d) -- (t); \draw[arr] (t) -- (a);
-  \node[box=3.3cm, minimum height=1.4cm] at (0,-2.4) {\kick{FIND}a sample from plain words};
-  \node[box=3.3cm, minimum height=1.4cm] at (4.4,-2.4) {\kick{READ}the delivered file list};
-  \node[box=3.3cm, minimum height=1.4cm] at (8.8,-2.4) {\kick{REQUEST}a draft task with a personal token};
-  \node[box=3.3cm, minimum height=1.4cm] at (13.2,-2.4) {\kick{CONNECT}your own LLM client to the tools};
-\end{tikzpicture}}\\[8pt]
-\raggedright{\small\color{muted}Same engine behind the dataset-finding dialog on the production website.}
-\note{(75 s) DISpatcher is a bot in the collaboration's Mattermost chat. Any member can ask about tasks, jobs, errors, datasets or code, and it answers from live state through more than 100 MCP tools. It holds no production credentials. The same tools serve analysts directly: find a sample from a plain description, read the list of files that count as delivered, draft a production request with a personal token, or connect your own LLM client.}
+\begin{tikzpicture}[>=Stealth,
+  wf/.style={draw=muted!70, line width=0.7pt, fill=card, rounded corners=3pt, minimum width=5.3cm, minimum height=4.6cm, anchor=north west},
+  wb/.style={fill=ink, text=paper, font=\small\bfseries, minimum width=5.3cm, minimum height=0.5cm, anchor=north west, inner sep=2pt, text width=5.15cm, align=left},
+  wt/.style={font=\scriptsize, text=body, anchor=north west, inner sep=0pt, text width=5.0cm, align=left},
+  bt/.style={fill=teal, text=card, font=\tiny\bfseries, rounded corners=2pt, inner sep=2.5pt, anchor=north west},
+  lk/.style={font=\tiny\bfseries, text=teal, anchor=north west, inner sep=0pt},
+  fl/.style={->, line width=1.8pt, draw=teal}]
+  % 1 find data
+  \node[wf] (w1) at (0,0) {}; \node[wb] at (0,0) {1\enspace Find data};
+  \node[draw=line, fill=paper, rounded corners=2pt, minimum width=5.0cm, minimum height=0.5cm, anchor=north west, font=\scriptsize, text=body, inner sep=3pt, text width=4.85cm] at (0.15,-0.65) {LFV etau 18x275};
+  \node[bt] at (0.15,-1.3) {Hey Rucio, I feel lucky}; \node[bt, fill=amber] at (2.55,-1.3) {Brains, give me some help};
+  \node[wt] at (0.15,-1.85) {\textbf{RECO}\enspace{\ttfamily\tiny epic:/RECO/26.07.3/epic\_craterlake/ EW\_BSM/LFV/pythia8.307-1.0/etau/ 18x275/q2\_100to2500}};
+  \node[lk] at (0.15,-2.95) {in the grid \quad delivered files};
+  \node[wt] at (0.15,-3.35) {\textbf{EVGEN}\enspace{\ttfamily\tiny epic:/EVGEN/EW\_BSM/LFV/ pythia8.307-1.0/etau/18x275/...}};
+  \node[wt, text=muted] at (0.15,-4.0) {searches all produced and generator data};
+  % 2 status grid
+  \node[wf] (w2) at (5.85,0) {}; \node[wb] at (5.85,0) {2\enspace Production status grids};
+  \node[wt] at (6.0,-0.65) {\textbf{EW\_BSM / LFV}, current campaign};
+  \node[fill=okbg, draw=amberdk, line width=1.6pt, minimum width=2.6cm, minimum height=1.2cm, align=center, font=\scriptsize, anchor=north west] (cell) at (6.0,-1.1) {\textbf{0.98M / 1.00M}\\26.07.3};
+  \node[fill=okbg, minimum width=0.55cm, minimum height=0.35cm, anchor=north west] at (8.85,-1.15) {}; \node[wt, text width=1.6cm, font=\tiny] at (9.45,-1.15) {complete};
+  \node[fill=atbg, minimum width=0.55cm, minimum height=0.35cm, anchor=north west] at (8.85,-1.6) {}; \node[wt, text width=1.6cm, font=\tiny] at (9.45,-1.6) {below target};
+  \node[fill=albg, minimum width=0.55cm, minimum height=0.35cm, anchor=north west] at (8.85,-2.05) {}; \node[wt, text width=1.6cm, font=\tiny] at (9.45,-2.05) {missing};
+  \node[wt] at (6.0,-2.6) {one cell per sample: events delivered against the target; \textbf{the count opens the files behind it}};
+  % 3 delivery page
+  \node[wf] (w3) at (11.7,0) {}; \node[wb] at (11.7,0) {3\enspace Delivered files};
+  \node[wt] at (11.85,-0.65) {\textbf{Delivered events, the files behind them}\\[3pt]{\tiny\begin{tabular}{@{}lrr@{}}\textbf{Rucio dataset}&\textbf{Files}&\textbf{Events}\\ \hline RECO ...q2\_100to2500&9,992&981,578\end{tabular}}};
+  \node[bt] at (11.85,-1.85) {File list as root:// addresses};
+  \node[bt, fill=ink] at (14.75,-1.85) {CSV};
+  \node[draw=ink, fill=ink, rounded corners=2pt, text width=4.85cm, inner sep=3pt, anchor=north west, font=\tiny\ttfamily, text=mint] at (11.85,-2.35) {root://.../RECO/26.07.3/...\\.../LFV/...0001.eicrecon.root\\root://.../...0002.eicrecon.root\\...};
+  \node[wt, text=muted] at (11.85,-3.75) {only the files the count used, ready for an analysis};
+  % flow
+  \draw[fl] ($(w1.east)+(0,-2.3)$) -- ($(w2.west)+(0,-2.3)$);
+  \draw[fl] ($(w2.east)+(0,-2.3)$) -- ($(w3.west)+(0,-2.3)$);
+  % other ways in
+  \node[draw=line, fill=card, rounded corners=4pt, minimum width=16.95cm, inner sep=6pt, anchor=north west, font=\small, text width=16.6cm, align=left] at (0,-4.95)
+    {\textbf{\color{teal}Other ways in, same tools:}\enspace DISpatcher in Mattermost \textperiodcentered{} the Brains dialog on Find data \textperiodcentered{} your own LLM client on \textasciitilde70 MCP tools, with a personal token};
+\end{tikzpicture}}\\[3pt]
+{\tiny\color{muted}Drawn from the epicprod page templates with the LFV sample's real values; not screenshots.}
+\note{(70 s) For the wider collaboration the question is usually: does my sample exist, and where are the files? One: Find data searches every produced and generator dataset; here the LFV sample, with its RECO and EVGEN datasets. Each row links into the grid and to the delivered files. Two: the production status grids show one cell per sample, events delivered against the target; this one is 0.98 of 1.00 million. Three: the cell's count opens the files behind it: the Rucio dataset, 9,992 files, 981,578 events, and the file list as root addresses or CSV, ready to pass to an analysis. The same information is reachable by asking: DISpatcher in Mattermost, the Brains dialog on the Find data page, or your own LLM client on about 70 MCP tools with a personal token.}
 \end{frame}
 
 % ======================================================= 11 outcomes
