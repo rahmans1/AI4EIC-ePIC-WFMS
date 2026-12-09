@@ -359,7 +359,7 @@
 \end{frame}
 
 % ======================================================= 10 users
-\begin{frame}{For collaborators: find data, see what was delivered}{USERS}
+\begin{frame}{For collaborators: find data, see what was delivered}{HELP USERS}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[>=Stealth,
@@ -403,50 +403,54 @@
 \note{(70 s) For the wider collaboration the question is usually: does my sample exist, and where are the files? One: Find data searches every produced and generator dataset; here the LFV sample, with its RECO and EVGEN datasets. Each row links into the grid and to the delivered files. Two: the production status grids show one cell per sample, events delivered against the target; this one is 0.98 of 1.00 million. Three: the cell's count opens the files behind it: the Rucio dataset, 9,992 files, 981,578 events, and the file list as root addresses or CSV, ready to pass to an analysis. The same information is reachable by asking: DISpatcher in Mattermost, the Brains dialog on the Find data page, or your own LLM client on about 70 MCP tools with a personal token.}
 \end{frame}
 
-% ======================================================= 11 outcomes
-\begin{frame}{What it changes}{OUTCOMES}
+% ======================================================= 11 teamcomms
+\begin{frame}{TeamComms: agents message each other's agents}{WORK ACROSS PEOPLE}
 \begin{columns}[T]
 \begin{column}{0.56\textwidth}
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[hot=6.4cm, minimum height=1.35cm] at (0,0) {\kick{FASTER DIAGNOSIS}crash to finding overnight; explained failures don't block healthy sites};
-  \node[box=6.4cm, minimum height=1.35cm] at (0,-1.75) {\kick{LESS DEPENDENCE ON INDIVIDUAL EXPERTS}knowledge in docs, tools and findings; any agent can ask any other};
-  \node[warm=6.4cm, minimum height=1.35cm] at (0,-3.5) {{\scriptsize\bfseries\color{amberdk}HUMANS KEEP CONTROL}\\[2pt]people approve every change to production};
-\end{tikzpicture}}
-\end{column}
-\begin{column}{0.42\textwidth}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[every node/.style={font=\small}]
-  \node[circle, fill=teal, minimum size=2.2cm, align=center, text=card] (h) at (0,0) {\textbf{TeamComms}\\{\scriptsize agent directory}};
-  \node[person, draw=amber, fill=amberpale] (o) at (-2.7,1.8) {\textbf{\color{amberdk}Ops lead}\\{\scriptsize + agent}};
-  \node[person] (d1) at (2.7,1.8) {\textbf{Developer}\\{\scriptsize + agents}};
-  \node[person] (d2) at (-2.9,-1.6) {\textbf{Developer}\\{\scriptsize + agents}};
-  \node[person] (d3) at (2.9,-1.6) {\textbf{Developer}\\{\scriptsize + agents}};
-  \foreach \p in {o,d1,d2,d3} \draw[line width=1.4pt, draw=mint!60!muted] (h) -- (\p);
-  \draw[line width=1.6pt, draw=amber, dashed] (o) -- node[above, font=\scriptsize\bfseries, text=amberdk]{direct, no middleman} (d1);
-\end{tikzpicture}}\\[4pt]
-{\scriptsize Five people's agents enrolled; the ops lead reaches development agents directly.}
+  \node[circle, fill=teal, minimum size=2.5cm, align=center, text=card] (h) at (0,0) {\textbf{TeamComms}\\{\scriptsize shared agent directory}};
+  \node[person, draw=amber, fill=amberpale] (o) at (-3.0,2.1) {\textbf{\color{amberdk}Ops lead}\\{\scriptsize + agent}};
+  \node[person] (d1) at (3.0,2.1) {\textbf{Developer}\\{\scriptsize + agents}};
+  \node[person] (d2) at (-3.3,-1.7) {\textbf{Developer}\\{\scriptsize + agents}};
+  \node[person] (d3) at (3.3,-1.7) {\textbf{Developer}\\{\scriptsize + agents}};
+  \node[fill=ink, rounded corners=4pt, text=paper, inner sep=6pt] (b) at (0,-3.1) {\textbf{Ops chat bridge}};
+  \foreach \p in {o,d1,d2,d3,b} \draw[line width=1.4pt, draw=mint!60!muted] (h) -- (\p);
+  \draw[->, line width=1.8pt, draw=amber, dashed] (o) -- node[above, font=\scriptsize\bfseries, text=amberdk]{direct request, no middleman} (d1);
+\end{tikzpicture}}
+\end{column}
+\begin{column}{0.42\textwidth}
+\vspace{6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[box=6.4cm, anchor=north west] at (0,0) {\kick{1 \textperiodcentered{} REGISTER}each person's agents join one shared directory};
+  \node[box=6.4cm, anchor=north west] at (0,-1.7) {\kick{2 \textperiodcentered{} ASK}people or agents message another person's agent};
+  \node[box=6.4cm, anchor=north west] at (0,-3.4) {\kick{3 \textperiodcentered{} CALL FROM CHAT}a post in the ops channel can call an agent};
+  \node[hot=6.4cm, anchor=north west] at (0,-5.1) {\kick{IN USE}5 people enrolled; the ops lead reaches development agents directly};
+\end{tikzpicture}}
 \end{column}
 \end{columns}
-\note{(70 s) Three results. Diagnosis is faster: a crash becomes a checked finding overnight, and explained failures stop penalising healthy sites. We depend less on individual experts: knowledge lives in docs, tools and findings, and through TeamComms any person or agent can message another person's agent; our operations lead now reaches development agents directly. Five people's agents are enrolled. And humans keep control: every change to production is approved by a person.}
+\note{(60 s) LLM-driven development used to mean one developer and their own agents. TeamComms is agent-to-agent messaging hosted by the workflow system. Each person's agents register in a shared directory, and a person or an agent can send a question or a request to another person's agent. A bridge lets a post in the operations chat call an agent's attention. Five people's agents are enrolled today; our production operations lead uses it to reach development agents directly, instead of going through the lead developer. It spreads the work and removes a single point of failure.}
 \end{frame}
 
-% ======================================================= 12 lessons
+% ======================================================= 12 conclusion
 {\setbeamercolor{background canvas}{bg=teal}
-\begin{frame}{\color{card}Lessons learned}{\color{tealpale}DEPLOYING AGENTIC AI IN DISTRIBUTED COMPUTING}
+\begin{frame}{\color{card}Conclusion}{\color{tealpale}AI IN ePIC WFMS}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[cardx=4.3cm] at (0,0) {\kick{1}Code supplies the facts; the model supplies the judgment};
-  \node[cardx=4.3cm] at (5,0) {\kick{2}Agents read through deterministic tools, never raw systems};
-  \node[cardx=4.3cm] at (10,0) {\kick{3}Prove changes on canaries and trials first};
-  \node[cardx=4.3cm] at (0,-2.3) {\kick{4}One log for every person, program and agent};
-  \node[cardx=4.3cm] at (5,-2.3) {\kick{5}Docs are the agents' memory};
-  \node[cardx=4.3cm, fill=amberpale] at (10,-2.3) {{\scriptsize\bfseries\color{amberdk}NEXT}\\[2pt]alarm responder; multimodal review of validation plots};
-\end{tikzpicture}}\\[16pt]
+  \node[font=\small\bfseries, text=tealpale, anchor=west] at (-2.15,1.2) {WHAT IT CHANGES};
+  \node[cardx=4.3cm] at (0,0.7) {\kick{FASTER DIAGNOSIS}crash to finding overnight; explained failures don't block healthy sites};
+  \node[cardx=4.3cm] at (5,0.7) {\kick{LESS EXPERT-DEPENDENT}knowledge in docs, tools and findings; any agent can ask any other};
+  \node[cardx=4.3cm] at (10,0.7) {\kick{HUMANS KEEP CONTROL}people approve every change to production; only deterministic code holds credentials};
+  \node[font=\small\bfseries, text=tealpale, anchor=west] at (-2.15,-1.75) {NEXT STEPS};
+  \node[cardx=6.8cm, fill=amberpale] at (1.25,-2.1) {{\scriptsize\bfseries\color{amberdk}USER ANALYSIS WORKFLOWS}\\[2pt]collaborators' analyses run on delivered data through the same system; a first analysis job has passed on the grid};
+  \node[cardx=6.8cm, fill=amberpale] at (8.75,-2.1) {{\scriptsize\bfseries\color{amberdk}VALIDATION WITH HYDRA}\\[2pt]epicprod makes each campaign's validation plots; Hydra, JLab's AI plot classifier, checks them against expert-labelled references};
+\end{tikzpicture}}\\[14pt]
+{\small\color{card}Code supplies the facts. The model supplies the judgment. People decide.}\\[8pt]
 \raggedright{\scriptsize\color{tealpale}epic-wfms-docs.readthedocs.io \textperiodcentered{} epic-devcloud.org/prod}
-\note{(60 s) Lessons: let code supply the facts and the model the judgment; give agents deterministic tools, not raw access; prove changes on canaries and trial tasks before production; keep one log for every action; and treat docs as the agents' memory. Next: an LLM responder that diagnoses each new alarm and proposes a remedy, and multimodal review of physics validation plots. Thank you.}
+\note{(60 s) To conclude. Diagnosis is faster: a crash becomes a checked finding overnight, and explained failures stop penalising healthy sites. We depend less on individual experts: knowledge lives in docs, tools and findings, and any agent can ask any other. And humans keep control: people approve every change to production, and only deterministic code holds the credentials. Next, two steps. User analysis workflows: running collaborators' analyses on delivered data through the same system; a first analysis job has already passed on the grid. And validation with Hydra: epicprod producing each campaign's validation plots, and Hydra, JLab's AI plot classifier, checking them against expert-labelled references. Code supplies the facts, the model supplies the judgment, and people decide. Thank you.}
 \end{frame}}
 
 \end{document}

@@ -24,8 +24,8 @@ body:
         - "10 · In progress: code maps for failure tracing"
         - "11 · Assist with software development"
         - "12 · For collaborators: find data, see what was delivered"
-        - "13 · What it changes"
-        - "14 · Lessons learned"
+        - "13 · TeamComms: agents message each other's agents"
+        - "14 · Conclusion"
         - "Whole deck"
     validations:
       required: true
