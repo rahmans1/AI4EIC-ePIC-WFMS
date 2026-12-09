@@ -260,9 +260,8 @@
 % ======================================================= 9b codemaps
 \begin{frame}{In progress: code maps for failure tracing}{DIAGNOSE \textperiodcentered{} NEXT}
 \centering
-{\small\textbf{\color{amberdk}Question:} what runs when an operator clicks \textbf{Submit} on an EVGEN task?}\\[1pt]
-{\scriptsize\color{muted}Code search (LXR, grep) for \texttt{submit\_evgen\_task}: 23 lines in 8 files, nothing linking sender to receiver.}\\[4pt]
-\resizebox{!}{5.45cm}{%
+{\small\textbf{\color{amberdk}Question:} what runs when an operator clicks \textbf{Submit} on an EVGEN task?}\\[3pt]
+\resizebox{!}{6.05cm}{%
 \begin{tikzpicture}[>=Stealth,
   col/.style={rounded corners=5pt, minimum width=3.75cm, minimum height=7.6cm, anchor=north west, line width=1pt},
   ch/.style={font=\small\bfseries, anchor=north, text width=3.5cm, align=center},
@@ -270,6 +269,13 @@
   dn/.style={->, line width=1.3pt, draw=teal},
   bind/.style={->, line width=1.8pt, draw=amberdk},
   gap/.style={->, line width=1.8pt, draw=muted, dashed}]
+  % TODAY: code search
+  \node[fill=muted, text=card, font=\small\bfseries, rounded corners=3pt, minimum width=3.3cm, minimum height=1.1cm, align=center, anchor=north west] at (-0.15,6.75) {TODAY\\LXR, grep};
+  \node[draw=muted, line width=1pt, fill=card, rounded corners=3pt, minimum width=13.3cm, minimum height=1.1cm, anchor=north west, text width=12.9cm, align=left, font=\small, inner sep=6pt] at (3.3,6.75)
+    {search the name \texttt{submit\_evgen\_task}: \textbf{23 lines in 8 files}, 2 repositories, docs and code mixed. Which line sends and which receives is left to the reader.};
+  % NEXT: code map frame
+  \node[draw=teal, line width=1.6pt, rounded corners=6pt, minimum width=16.95cm, minimum height=8.55cm, anchor=north west] at (-0.15,5.35) {};
+  \node[fill=teal, text=card, font=\small\bfseries, rounded corners=3pt, inner sep=4pt, anchor=west] at (0.05,5.35) {NEXT\enspace bamboo code map: the answer as a trail, file and function at every step};
   \node[col, draw=teal, fill=tealpale] at (0,4.45) {};   \node[ch, text=teal] at (1.875,4.38) {swf-epicprod map};
   \node[col, draw=ink, fill=card] at (4.25,4.45) {};     \node[ch, text=ink] at (6.125,4.38) {swf-monitor map};
   \node[col, draw=ink, fill=card] at (8.5,4.45) {};      \node[ch, text=ink] at (10.375,4.38) {panda-client map};
