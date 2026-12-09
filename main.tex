@@ -169,45 +169,20 @@
 \note{(70 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal: an exact, validated action with its evidence. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. The production operations agent, the only holder of production credentials, then executes and verifies. Every action is logged with who authorized it, and every model output with the model and prompt behind it. There is one bounded exception: the watcher may pause a task caught in a failure cascade on its own, because that is small and reversible.}
 \end{frame}
 
-% ======================================================= 5 ops path
-\begin{frame}{An operator's path: request to delivered events}{IN PRACTICE}
+% ======================================================= 5 overview
+\begin{frame}{What the agents do}{ROLES}
 \centering
-\resizebox{!}{6.15cm}{%
-\begin{tikzpicture}[>=Stealth,
-  wf/.style={draw=muted!70, line width=0.7pt, fill=card, rounded corners=3pt, minimum width=4.6cm, minimum height=3.6cm, anchor=north west},
-  wb/.style={fill=ink, text=paper, font=\small\bfseries, minimum width=4.6cm, minimum height=0.48cm, anchor=north west, inner sep=2pt, text width=4.45cm, align=left},
-  wt/.style={font=\scriptsize, text=body, anchor=north west, inner sep=0pt, text width=4.3cm, align=left},
-  bt/.style={fill=teal, text=card, font=\scriptsize\bfseries, rounded corners=2pt, inner sep=2.5pt, anchor=south west},
-  fl/.style={->, line width=1.6pt, draw=teal}]
-  % row 1
-  \node[wf] (w1) at (0,0) {}; \node[wb] at (0,0) {1\enspace Request Production page};
-  \node[wt] at (0.15,-0.62) {\textbf{Physics process}\enspace LFV e$\to\tau$\\[2pt]\textbf{Beams}\enspace 18x275\qquad\textbf{$Q^2$}\enspace 100--2500\\[2pt]\textbf{Generator}\enspace pythia8 8.307-1.0\\[2pt]\textbf{Events}\enspace 1,000,000};
-  \node[bt] at (0.15,-3.45) {Save revision};
-  \node[wf] (w2) at (5.2,0) {}; \node[wb] at (5.2,0) {2\enspace EVGEN Inputs page};
-  \node[wt] at (5.35,-0.62) {\textbf{EVGEN dataset}\\{\ttfamily\tiny epic:/EVGEN/EW\_BSM/LFV/pythia8.307-1.0/\\etau/18x275/q2\_100to2500}\\[3pt]\textbf{Files}\enspace 1\qquad\textbf{Events}\enspace 1,000,000\\[2pt]\textbf{RSE}\enspace EIC-XRD};
-  \node[bt] at (5.35,-3.45) {Register selected in Rucio};
-  \node[wf, draw=teal, line width=1.2pt, fill=tealpale] (w3) at (10.4,0) {}; \node[wb, fill=teal] at (10.4,0) {3\enspace PCS mints the task};
-  \node[wt] at (10.55,-0.62) {API + personal token; each write shown first\\[4pt]\textbf{tags}\enspace{\color{amberdk}p7500} physics,\\{\color{amberdk}e110} generator, s11 sim, r11 reco\\[3pt]$\to$ \textbf{physics config} pc6849\\[2pt]$+$ \textbf{prod config} 20\\[2pt]$\to$ \textbf{task 8858}, draft};
-  % row 2 (right to left)
-  \node[wf] (w4) at (10.4,-4.2) {}; \node[wb] at (10.4,-4.2) {4\enspace Task 8858 page};
-  \node[wt] at (10.55,-4.82) {{\ttfamily\tiny ...p7500.e110.s11.r11}\\[2pt]{\color{teal}\textbf{submitted}}\\[4pt]{\begin{tabular}{@{}lll@{}}\textbf{Try}&\textbf{JEDI task}&\textbf{Status}\\ \hline 1&42156&finished\end{tabular}}\\[4pt]retry failures \textperiodcentered{} rerun as .tryN};
-  \node[bt] at (10.55,-7.65) {Submit to PanDA};
-  \node[wf] (w5) at (5.2,-4.2) {}; \node[wb] at (5.2,-4.2) {5\enspace Status grids};
-  \node[wt] at (5.35,-4.82) {\textbf{EW\_BSM / LFV}, one cell per sample};
-  \node[fill=okbg, draw=teal!60, minimum width=4.2cm, minimum height=1.05cm, align=center, font=\small, anchor=north west] at (5.4,-5.45) {\textbf{0.98M / 1.00M}\enspace 26.07.3};
-  \node[wt] at (5.35,-6.85) {delivered = events counted in Rucio, latest try of each chunk};
-  % PCS name card
-  \node[draw=amber, line width=1pt, fill=amberpale, rounded corners=3pt, minimum width=4.6cm, minimum height=3.6cm, anchor=north west] (nm) at (0,-4.2) {};
-  \node[font=\small\bfseries, text=amberdk, anchor=north west, text width=4.3cm, align=left] at (0.15,-4.33) {PCS\\[1pt]{\scriptsize Physics Configuration System}};
-  \node[wt] at (0.15,-5.3) {builds each production from versioned tags and gives it one name, in PCS, PanDA and Rucio:\\[4pt]{\ttfamily\tiny group.EIC.26.07.3.epic\_craterlake.}\\{\ttfamily\tiny\bfseries p7500.e110.s11.r11}};
-  % flow
-  \draw[fl] ($(w1.east)+(0,-1.5)$) -- ($(w2.west)+(0,-1.5)$);
-  \draw[fl] ($(w2.east)+(0,-1.5)$) -- ($(w3.west)+(0,-1.5)$);
-  \draw[fl] (w3.south) -- (w4.north);
-  \draw[fl] ($(w4.west)+(0,-1.5)$) -- ($(w5.east)+(0,-1.5)$);
-\end{tikzpicture}}\\[3pt]
-{\tiny\color{muted}Drawn from the epicprod page templates with task 8858's real values; not screenshots.}
-\note{(80 s) Here is how the design looks from an operator's chair, with one real request. One: a physics group asks for a sample on the Request Production page, here lepton-flavour-violating e to tau at 18 by 275, one million events. Two: the generator files go into Rucio as an EVGEN dataset, registered from the EVGEN inputs page. Three: PCS, the Physics Configuration System, mints the production. Through its API with a personal token, the operator's agent creates the tags, physics p7500 and generator e110 with the campaign's simulation and reconstruction tags; together these make physics configuration pc6849, bound to production configuration 20, which says how to run it. Every write is shown before it is sent, and the result is task 8858 as a draft. The composed name carries all of it and is the same in PCS, PanDA and Rucio. Four: once marked ready it goes to PanDA; the task page records each try, here JEDI task 42156, finished overnight, with one-click retry or rerun. Five: the status grid shows what was delivered, counted from Rucio: 981,578 of one million events.}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \tikzset{role/.style={box=4.1cm, minimum height=1.75cm, anchor=north}}
+  \node[role] at (0,0) {\kick{MONITOR}\head{Watch production}Wake on new problems, act or ask};
+  \node[role] at (4.8,0) {\kick{ASSESS}\head{Assess, report, propose}Nightly verdicts, validated actions};
+  \node[role] at (9.6,0) {\kick{DIAGNOSE}\head{Explain failures}From crash to finding};
+  \node[role] at (0,-2.5) {\kick{DEVELOP}\head{Build the system}Code, deploy, test};
+  \node[hot=4.1cm, minimum height=1.75cm, anchor=north] at (4.8,-2.5) {\kick{ANSWER}\head{DISpatcher}Community access in Mattermost};
+  \node[role] at (9.6,-2.5) {\kick{CONNECT}\head{TeamComms}Agents across people};
+\end{tikzpicture}}
+\note{(30 s) Here is the map for the next slides. Agents monitor production, assess campaigns and propose actions, diagnose job failures, develop the system itself, answer the community through DISpatcher, and connect people through their agents.}
 \end{frame}
 
 % ======================================================= 5 overview
@@ -282,6 +257,52 @@
 \note{(75 s) Each night code catalogs payload crashes from PanDA, grouped down to the crashing function. For each new one, a model studies it: the failing component, known fixes in code and issue trackers, and its class: software defect, configuration, input or platform. Agents reproduce it as a test job on two queues and check the study against the source before recording the finding and its action. Segfaults, high memory and noisy logs went to the software working groups this way.}
 \end{frame}
 
+% ======================================================= 9b codemaps
+\begin{frame}{In progress: code maps for failure tracing}{DIAGNOSE \textperiodcentered{} NEXT}
+\centering
+\resizebox{!}{6.35cm}{%
+\begin{tikzpicture}[>=Stealth,
+  hit/.style={font=\scriptsize\ttfamily, text=body, anchor=west, inner sep=0pt},
+  rec/.style={draw=line, fill=card, rounded corners=3pt, text width=3.15cm, align=left, inner sep=4pt, font=\scriptsize, minimum height=1.05cm},
+  fl/.style={->, line width=1.4pt, draw=teal}]
+  % question
+  \node[fill=amberpale, draw=amber, rounded corners=4pt, minimum width=16.2cm, inner sep=6pt, font=\normalsize] at (6.6,5.05)
+    {\textbf{\color{amberdk}Question:} what runs when an operator clicks \textbf{Submit} on an EVGEN task?};
+  % left: code search
+  \node[draw=muted!70, fill=card, rounded corners=4pt, minimum width=5.0cm, minimum height=5.95cm, anchor=north west] at (-1.5,4.35) {};
+  \node[fill=muted, text=card, font=\small\bfseries, minimum width=5.0cm, minimum height=0.5cm, anchor=north west] at (-1.5,4.35) {Code search (LXR, grep)};
+  \node[hit, font=\scriptsize\bfseries\ttfamily] at (-1.35,3.55) {"submit\_evgen\_task"};
+  \node[hit, font=\scriptsize\bfseries] at (-1.35,3.1) {swf-epicprod: 10 matches};
+  \node[hit] at (-1.2,2.75) {docs/CONTINUOUS\_PRODUCTION.md};
+  \node[hit] at (-1.2,2.45) {docs/EPICPROD\_OPS\_AGENT.md};
+  \node[hit] at (-1.2,2.15) {docs/JEDI\_INTEGRATION.md};
+  \node[hit] at (-1.2,1.85) {pcs/services.py};
+  \node[hit] at (-1.2,1.55) {swf\_epicprod/front.py};
+  \node[hit, font=\scriptsize\bfseries] at (-1.35,1.1) {swf-monitor: 13 matches};
+  \node[hit] at (-1.2,0.75) {agents/epicprod\_ops\_agent.py};
+  \node[hit] at (-1.2,0.45) {docs/SSE\_PUSH.md};
+  \node[hit] at (-1.2,0.15) {scripts/submit-evgen-task.py};
+  \node[font=\scriptsize, text=aldk, anchor=north west, text width=4.7cm] at (-1.35,-0.3) {23 lines in 8 files, docs and code mixed; which one sends and which receives is left to you};
+  % right: code map trail
+  \node[draw=teal, line width=1pt, fill=tealpale, rounded corners=5pt, minimum width=11.0cm, minimum height=2.45cm, anchor=north west] at (4.0,4.35) {};
+  \node[font=\small\bfseries, text=teal, anchor=north west] at (4.15,4.3) {swf-epicprod map};
+  \node[rec, anchor=north west] (r1) at (4.15,3.8) {\textbf{function}\\{\ttfamily\tiny prodtask\_submit\_request}\\{\color{muted}pcs/services.py}};
+  \node[rec, anchor=north west] (r2) at (7.65,3.8) {\textbf{message sent}\\{\ttfamily\tiny submit\_evgen\_task}};
+  \node[rec, anchor=north west, draw=amber, fill=amberpale] (r3) at (11.15,3.8) {\textbf{boundary, outbound}\\{\ttfamily\tiny /queue/epicprod.ops}};
+  \draw[fl] (r1) -- (r2); \draw[fl] (r2) -- (r3);
+  \node[draw=ink, line width=1pt, fill=card, rounded corners=5pt, minimum width=11.0cm, minimum height=2.45cm, anchor=north west] at (4.0,1.4) {};
+  \node[font=\small\bfseries, text=ink, anchor=north west] at (4.15,1.35) {swf-monitor map};
+  \node[rec, anchor=north west, draw=amber, fill=amberpale] (s3) at (11.15,0.85) {\textbf{boundary, inbound}\\{\ttfamily\tiny /queue/epicprod.ops}};
+  \node[rec, anchor=north west, text width=3.15cm] (s2) at (7.65,0.85) {\textbf{handler}\\{\ttfamily\tiny \_handle\_submit\_evgen\_task}\\{\color{muted}epicprod\_ops\_agent.py}};
+  \node[rec, anchor=north west, fill=ink, draw=ink, text=paper] (s1) at (4.15,0.85) {\textbf{EpicProdOpsAgent}\\the credentialed agent submits to PanDA};
+  \draw[fl] (s3) -- (s2); \draw[fl] (s2) -- (s1);
+  \draw[->, line width=2pt, draw=amberdk, dashed] (r3.south) -- node[left, font=\scriptsize\bfseries, text=amberdk, align=right]{binding joins the maps} (s3.north);
+  \node[font=\scriptsize, text=teal, anchor=north west, text width=10.4cm] at (4.15,-1.2) {three hops, each with its file and function, across two repositories; the PanDA and panda-client maps continue the trail into PanDA itself};
+\end{tikzpicture}}\\[4pt]
+\raggedright{\tiny\color{muted}bamboo: PanDA's AI assistant. Four maps, 200 crossings in \textasciitilde20 s; workflow code only so far. PanDAWMS/bamboo \#37 merged, \#50--\#54 open.}
+\note{(70 s) Today the crash study traces a frame to source with LXR, the EIC code index: a text search. Here is why we are building an alternative. Question: what runs when an operator clicks Submit on an EVGEN task? Searching for the message name gives 23 lines in 8 files across two repositories, docs and code mixed; which line sends and which receives is left to you. The code map, built by bamboo, PanDA's AI assistant, from the source without running it, answers with a trail: the function prodtask_submit_request in PCS sends the message submit_evgen_task through the queue epicprod.ops. That is where the swf-epicprod map ends. A binding joins it to the swf-monitor map, where the handler in the production operations agent receives it, and that agent submits to PanDA. With the PanDA maps bound in, the trail continues into PanDA's own code. For an agent tracing a failure, this is a structured fact instead of a search. Across four systems it finds 200 crossings in about 20 seconds. So far the maps cover the workflow code, not the physics software where most crashes happen. Five pull requests are open with the PanDA team.}
+\end{frame}
+
 % ======================================================= 9 develop
 \begin{frame}{Assist with software development}{DEVELOP}
 {\fontsize{36}{36}\selectfont\bfseries\color{ink}97\%}\enspace{\small of commits have an AI co-author (2,233 of 2,311, Aug--Nov 2026)}\\[4pt]
@@ -302,34 +323,6 @@
   \node[box=3.8cm, minimum height=1.35cm, anchor=north] at (10,-1.5) {\head{Trial task}a \texttt{.trial} copy of a new task, kept out of production metrics};
 \end{tikzpicture}}
 \note{(80 s) Agents also build the system. Over the three months to mid-November, about 97 percent of commits to the two main repositories carry an AI co-author, mostly Claude Code directed by a developer. They write and deploy code, run test jobs and trace production failures. Each session starts from the repository docs and skills, so the docs must carry what a new developer needs. Every change is proven before production, on test paths only. Site canaries are small probe jobs on every queue, and their results feed each queue's health. A payload canary runs one real job of a task with a pull request's payload; the Manitoba token upload change was proven this way on Grex on 1 December before merge. A trial task is a .trial copy of a new production task that writes to a TEST area and is kept out of production metrics; Lancaster's storage was proven with one before it took production work.}
-\end{frame}
-
-% ======================================================= 9b codemaps
-\begin{frame}{In progress: code maps for agents}{BAMBOO CODEMAP}
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[>=Stealth, map/.style={box=2.7cm, minimum height=0.75cm, align=center, font=\small}]
-  \node[map] (m1) at (0,1.65) {\textbf{PanDA server}};
-  \node[map] (m2) at (0,0.55) {\textbf{panda-client}};
-  \node[map, fill=tealpale, draw=teal] (m3) at (0,-0.55) {\textbf{swf-epicprod}};
-  \node[map, fill=tealpale, draw=teal] (m4) at (0,-1.65) {\textbf{swf-monitor}};
-  \node[font=\scriptsize\bfseries, text=teal] at (0,2.45) {FOUR CODE MAPS};
-  \node[fill=teal, rounded corners=5pt, text=card, align=center, minimum width=2.6cm, minimum height=1.6cm] (bind) at (4.0,0) {{\small\bfseries bind-maps}\\{\scriptsize match each ``I use''}\\{\scriptsize to an ``I offer''}};
-  \foreach \m in {m1,m2,m3,m4} \draw[->, line width=1.2pt, draw=teal] (\m.east) -- (bind.west);
-  \node[fill=ink, rounded corners=5pt, text=paper, align=center, minimum width=2.4cm, minimum height=1.6cm] (out) at (7.35,0) {{\fontsize{22}{24}\selectfont\bfseries 200}\\{\scriptsize crossings, in \textasciitilde20 s}};
-  \draw[->, line width=1.4pt, draw=teal] (bind) -- (out);
-  \node[box=4.6cm, anchor=west, font=\scriptsize] at (8.9,1.85) {\kick{MATCHED}56/56 client requests \textperiodcentered{} 16/18 PanDA tables \textperiodcentered{} 10 message types};
-  \node[box=4.6cm, anchor=west, font=\scriptsize] at (8.9,0.05) {\kick{EXAMPLE}``Why is this task in draft?'' 12 writers $\to$ 6 functions, each with its conditions};
-  \node[warm=4.6cm, anchor=west, font=\scriptsize] at (8.9,-1.75) {{\scriptsize\bfseries\color{amberdk}UNMATCHED IS NOT BROKEN}\\[2pt]115 uses unbound, each with a stated reason};
-\end{tikzpicture}}\\[4pt]
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[hot=4.2cm, minimum height=0.9cm, font=\scriptsize] at (0,0) {\kick{VALUE \textperiodcentered{} AGENTS}code facts from a map, not a text search};
-  \node[hot=4.2cm, minimum height=0.9cm, font=\scriptsize] at (4.75,0) {\kick{VALUE \textperiodcentered{} SAFER CHANGE}a PanDA table or API change gets a listed blast radius};
-  \node[box=4.2cm, minimum height=0.9cm, font=\scriptsize] at (9.5,0) {\kick{NEXT \textperiodcentered{} PROPOSED}drift check: rebuild and re-bind on every change};
-\end{tikzpicture}}\\[2pt]
-\raggedright{\tiny\color{muted}bamboo is PanDA's AI assistant \textperiodcentered{} PanDAWMS/bamboo \#37 merged, \#50--\#54 open}
-\note{(70 s) Work in progress with the PanDA team. bamboo, PanDA's AI assistant, builds a code map: a structured summary of a code base, read from source without running it, of who writes what and where it crosses into another system. We wrote map plugins for swf-epicprod, swf-monitor and panda-client, and a bind-maps step that ties one map's "I use this" to another's "I offer this". Across the four systems it finds 200 crossings in about 20 seconds: every one of 56 client requests lands on a PanDA endpoint, 16 of 18 PanDA tables our applications query are matched, and 10 message types reach their handler. The value for agents is facts about the code from a map instead of a text search: "why is this task in draft" becomes six functions with their conditions. And a PanDA schema or API change gets a listed blast radius before it breaks operations. The shared recognizers are merged; five PRs are open for review.}
 \end{frame}
 
 % ======================================================= 10 dispatcher
