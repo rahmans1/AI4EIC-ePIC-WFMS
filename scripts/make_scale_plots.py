@@ -15,9 +15,9 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 11, 'axes.edgeco
 # ---------- compute ----------
 df = pd.read_csv(CSV)
 groups = {'Opportunistic OSG': ('OSG, opportunistic', '#7FA7C9'),
-          'JLab': ('JLab', '#2F6E8F'),
+          'JLab': ('JLab', '#E0B12E'),
           'Digital Research Alliance of Canada': ('DRAC (Canada)', '#9C7BB8'),
-          'INFN (CNAF)': ('INFN (Italy)', '#C9A96E'),
+          'INFN (CNAF)': ('INFN (Italy)', '#8C6D46'),
           'NERSC Perlmutter (all queues)': ('NERSC Perlmutter', '#0F766E'),
           'University of Manitoba': ('U. Manitoba Grex', '#E08A3C'),
           'BNL Google Cloud': ('Google Cloud', '#C2473A'),
