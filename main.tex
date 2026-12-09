@@ -121,65 +121,6 @@
 \note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Below it, what Rucio holds today at each site against our quota: BNL and JLab carry most of it, ASGC in Taiwan holds older data and is closed to new production, Lancaster in the UK is in use, and Manitoba in Canada is being commissioned. Running at this scale needs automation, and that is where the AI layer comes in.}
 \end{frame}
 
-% ======================================================= 2b PCS
-\begin{frame}{PCS: what to produce, and how}{THE PRODUCTION CATALOG}
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[>=Stealth, tag/.style={rounded corners=4pt, text width=2.9cm, minimum height=1.25cm, align=center, inner sep=4pt, font=\scriptsize}]
-  \node[font=\scriptsize\bfseries, text=teal, anchor=west] at (-1.6,1.25) {TAGS: NAMED, VERSIONED PARAMETER SETS};
-  \node[tag, fill=amberpale, draw=amber] (p) at (0,0) {{\small\bfseries\color{amberdk}p7500} physics\\LFV e$\to\tau$, 18x275, $Q^2$ 100--2500};
-  \node[tag, fill=amberpale, draw=amber] (e) at (3.3,0) {{\small\bfseries\color{amberdk}e110} generator\\pythia8 8.307-1.0};
-  \node[tag, fill=card, draw=line] (si) at (6.6,0) {{\small\bfseries\color{ink}s11} simulation\\npsim, campaign 26.07.3};
-  \node[tag, fill=card, draw=line] (re) at (9.9,0) {{\small\bfseries\color{ink}r11} reconstruction\\EICrecon, campaign 26.07.3};
-  \node[tag, fill=card, draw=line, text width=2.6cm] (pc) at (13.1,0) {{\small\bfseries\color{ink}prod config 20}\\how to run: events per job, site, memory};
-  \draw[decorate, decoration={brace, mirror, amplitude=5pt}, line width=1pt, draw=amberdk] (-1.5,-0.75) -- (4.8,-0.75) node[midway, below=7pt, font=\scriptsize, text=amberdk, align=center] {\textbf{physics configuration pc6849}\\what a requester asks for; the same in every campaign};
-  \draw[decorate, decoration={brace, mirror, amplitude=5pt}, line width=1pt, draw=muted] (5.1,-0.75) -- (11.4,-0.75) node[midway, below=7pt, font=\scriptsize, text=muted, align=center] {\textbf{campaign software}\\bound per campaign with the detector version};
-  \node[fill=ink, rounded corners=5pt, text=paper, minimum width=15.6cm, minimum height=0.95cm, font=\small] (name) at (5.9,-3.05)
-    {task 8858 \quad \texttt{group.EIC.26.07.3.epic\_craterlake.{\color{amber!60!paper}p7500.e110}.{\color{mint}s11.r11}}};
-  \draw[->, line width=1.3pt, draw=teal] (5.9,-2.15) -- (name.north);
-  \draw[->, line width=1.3pt, draw=teal] (pc.south) -- (pc.south|-name.north);
-  \node[box=4.6cm, anchor=north west, font=\scriptsize] at (-1.6,-3.75) {\kick{ONE NAME EVERYWHERE}PCS task, PanDA task 42156, Rucio datasets};
-  \node[box=4.6cm, anchor=north west, font=\scriptsize] at (3.6,-3.75) {\kick{IMMUTABLE ONCE USED}a locked tag never changes meaning};
-  \node[box=4.6cm, anchor=north west, font=\scriptsize] at (8.8,-3.75) {\kick{OUTPUT}\texttt{epic:/RECO/26.07.3/epic\_craterlake/ EW\_BSM/LFV/...}};
-\end{tikzpicture}}
-\note{(60 s) The heart of the production system is PCS, the Physics Configuration System. Every production is composed from tags: named, versioned parameter sets. Physics p7500 says what process and beams, here lepton-flavour-violating e to tau at 18 by 275. Generator e110 says which generator and version. Together they make the physics configuration pc6849, which is what a physics group asks for and stays the same across campaigns. Simulation and reconstruction tags bind the campaign's software. A production configuration says how to run it: events per job, site, memory. The composed name carries all of it, and the same name is used for the PCS task, the PanDA task and the Rucio datasets. Once a tag is used in production it is locked and never changes meaning.}
-\end{frame}
-
-% ======================================================= 2c ops path
-\begin{frame}{An operator's path: request to delivered events}{IN PRACTICE}
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[>=Stealth]
-  % 1 request
-  \node[win] (w1) at (0,0) {}; \node[winbar] at (0,0) {Request Production};
-  \node[wtxt] at (0.1,-0.45) {\textbf{Physics process}\\LFV e$\to\tau$\\[2pt]\textbf{Beams}\enspace 18x275\\[2pt]\textbf{$Q^2$}\enspace 100--2500\\[2pt]\textbf{Generator}\\pythia8 8.307-1.0\\[2pt]\textbf{Events}\enspace 1,000,000};
-  \node[wbtn] at (0.1,-3.55) {Save revision};
-  % 2 evgen
-  \node[win] (w2) at (3.15,0) {}; \node[winbar] at (3.15,0) {EVGEN Inputs};
-  \node[wtxt] at (3.25,-0.45) {\textbf{EVGEN dataset (epic:)}\\/EVGEN/EW\_BSM/LFV/ pythia8.307-1.0/etau/ 18x275/q2\_100to2500\\[2pt]\textbf{Files}\enspace 1\quad\textbf{Events}\enspace 1,000,000\\[1pt]\textbf{RSEs}\enspace EIC-XRD};
-  \node[wbtn, font=\tiny\bfseries] at (3.25,-3.6) {Register selected in Rucio};
-  % 3 token
-  \node[wterm] (w3) at (6.3,0) {}; \node[winbar, fill=teal] at (6.3,0) {PCS API + token};
-  \node[wtxt, text=mint, font=\tiny\ttfamily] at (6.4,-0.5) {\$ pcs\_api.py GET ...\\ \ \ preflight: read only\\[2pt]\$ pcs\_api.py POST\\ \ \ /prod-tasks/ \{...\}\\ \ \ shows the write first\\[2pt]\$ ... --execute\\[2pt]{\color{paper}task 8858: draft}\\{\color{paper}requestor, priority,}\\{\color{paper}target 1,000,000}};
-  % 4 task page
-  \node[win] (w4) at (9.45,0) {}; \node[winbar] at (9.45,0) {Task 8858};
-  \node[wtxt] at (9.55,-0.45) {\textbf{...p7500.e110.s11.r11}\\[1pt]{\color{teal}\textbf{submitted}}};
-  \node[wbtn] at (9.55,-1.35) {Submit to PanDA};
-  \node[wtxt] at (9.55,-1.95) {{\tiny\begin{tabular}{@{}lll@{}}\textbf{Try}&\textbf{JEDI task}&\textbf{Status}\\ \hline 1&42156&finished\end{tabular}}\\[4pt]add a retry \textperiodcentered{} retry failures \textperiodcentered{} rerun as .tryN};
-  % 5 status grid
-  \node[win] (w5) at (12.6,0) {}; \node[winbar] at (12.6,0) {Status grids};
-  \node[wtxt] at (12.7,-0.45) {\textbf{EW\_BSM / LFV}\enspace one cell per sample};
-  \node[fill=okbg, draw=teal!60, minimum width=2.45cm, minimum height=1.2cm, align=center, font=\scriptsize, anchor=north west] at (12.75,-1.25) {\textbf{0.98M / 1.00M}\\26.07.3};
-  \node[wtxt] at (12.7,-2.65) {delivered = events counted in Rucio, latest try of each chunk};
-  % arrows + captions
-  \foreach \a/\b in {w1/w2,w2/w3,w3/w4,w4/w5} \draw[->, line width=1.2pt, draw=teal] ($(\a.east)+(0,-2.05)$) -- ($(\b.west)+(0,-2.05)$);
-  \foreach \x/\n/\t in {1.375/1/A PWG asks,4.525/2/EVGEN into Rucio,7.675/3/Draft via the API,10.825/4/Track each try,13.975/5/See delivered events}
-    \node[font=\small, text=ink, align=center, text width=2.9cm] at (\x,-4.55) {\textbf{\color{teal}\n}\enspace \t};
-\end{tikzpicture}}\\[4pt]
-\raggedright{\tiny\color{muted}Illustrations drawn from the epicprod page templates with the real values of task 8858 (LFV, 23 Nov 2026), not screenshots. Delivered: 981,578 of 1,000,000 events.}
-\note{(80 s) This is the same system from an operator's chair, with one real request. A physics group asks for a sample on the Request Production page: LFV e to tau at 18 by 275, one million events. The generator files go into Rucio as an EVGEN dataset, registered from the EVGEN inputs page. An operator then drafts the production task through the PCS API with a personal token: a read-only preflight first, then every write is shown before it is sent; the draft carries the requestor, priority and target. Once it is marked ready, it is submitted to PanDA; the task page records each try, here JEDI task 42156, finished overnight, with one-click retry or rerun. Finally the status grid shows what was delivered, counted from Rucio: 981,578 of one million events.}
-\end{frame}
-
 % ======================================================= 3 stack
 \begin{frame}{Design of the ePIC AI stack}{ARCHITECTURE}
 \centering
@@ -222,13 +163,51 @@
   \node[warm=3.9cm, minimum height=1.9cm] (h) at (5.2,0) {{\scriptsize\bfseries\color{amberdk}A PERSON DECIDES}\\[2pt]\head{Approves}or denies; decides what is ready, its priority, any rerun};
   \node[box=3.9cm, minimum height=1.9cm] (c) at (10.4,0) {\kick{CODE ACTS}\head{Executes}the operations agent holds the credentials, runs and verifies};
   \draw[arr] (a) -- (h); \draw[arr] (h) -- (c);
-  \node[font=\scriptsize\bfseries, text=teal, anchor=west] at (-2.0,-1.55) {TESTED BEFORE PRODUCTION, ON TEST PATHS ONLY};
-  \node[box=3.9cm, minimum height=1.55cm, anchor=north, font=\scriptsize] at (0,-1.8) {\head{Site canary}a small probe job on every queue; its result feeds the queue's health check};
-  \node[box=3.9cm, minimum height=1.55cm, anchor=north, font=\scriptsize] at (5.2,-1.8) {\head{Payload canary}one real job of a task runs a pull request's payload; proves the change before merge};
-  \node[box=3.9cm, minimum height=1.55cm, anchor=north, font=\scriptsize] at (10.4,-1.8) {\head{Trial task}a \texttt{.trial} copy of a new task writes to \texttt{TEST/trial}; kept out of production metrics};
+  \node[fill=ink, rounded corners=4pt, text width=6.4cm, inner sep=8pt, text=paper, font=\small, anchor=north] at (1.5,-1.55) {\textbf{\color{mint}Everything logged:} every action and who authorized it; every model output with its model and prompt.};
+  \node[fill=ink, rounded corners=4pt, text width=6.4cm, inner sep=8pt, text=paper, font=\small, anchor=north] at (8.9,-1.55) {\textbf{\color{mint}One bounded exception:} the watcher may itself pause a task caught in a failure cascade.};
 \end{tikzpicture}}\\[10pt]
-\raggedright{\scriptsize\color{muted}Every action is logged with who authorized it, and every model output with its model and prompt. Bounded exception: the watcher may pause a failing task itself.}
-\note{(80 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal, an exact and validated action. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. The production operations agent, the only holder of production credentials, then executes and verifies. Changes are proven before they reach production, on test paths only. Site canaries are small probe jobs on every queue, and their results feed each queue's health. A payload canary runs one real job of a task with a pull request's payload; for example the Manitoba token upload change was proven this way on Grex on 1 December before merge. A trial task is a .trial copy of a new production task that writes to a TEST area and is kept out of production metrics; Lancaster's storage was proven with one before it took production work. Every action is logged with who authorized it. One bounded exception: the watcher can pause a task in a failure cascade on its own.}
+\note{(70 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal: an exact, validated action with its evidence. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. The production operations agent, the only holder of production credentials, then executes and verifies. Every action is logged with who authorized it, and every model output with the model and prompt behind it. There is one bounded exception: the watcher may pause a task caught in a failure cascade on its own, because that is small and reversible.}
+\end{frame}
+
+% ======================================================= 5 ops path
+\begin{frame}{An operator's path: request to delivered events}{IN PRACTICE}
+\centering
+\resizebox{!}{6.15cm}{%
+\begin{tikzpicture}[>=Stealth,
+  wf/.style={draw=muted!70, line width=0.7pt, fill=card, rounded corners=3pt, minimum width=4.6cm, minimum height=3.6cm, anchor=north west},
+  wb/.style={fill=ink, text=paper, font=\small\bfseries, minimum width=4.6cm, minimum height=0.48cm, anchor=north west, inner sep=2pt, text width=4.45cm, align=left},
+  wt/.style={font=\scriptsize, text=body, anchor=north west, inner sep=0pt, text width=4.3cm, align=left},
+  bt/.style={fill=teal, text=card, font=\scriptsize\bfseries, rounded corners=2pt, inner sep=2.5pt, anchor=south west},
+  fl/.style={->, line width=1.6pt, draw=teal}]
+  % row 1
+  \node[wf] (w1) at (0,0) {}; \node[wb] at (0,0) {1\enspace Request Production page};
+  \node[wt] at (0.15,-0.62) {\textbf{Physics process}\enspace LFV e$\to\tau$\\[2pt]\textbf{Beams}\enspace 18x275\qquad\textbf{$Q^2$}\enspace 100--2500\\[2pt]\textbf{Generator}\enspace pythia8 8.307-1.0\\[2pt]\textbf{Events}\enspace 1,000,000};
+  \node[bt] at (0.15,-3.45) {Save revision};
+  \node[wf] (w2) at (5.2,0) {}; \node[wb] at (5.2,0) {2\enspace EVGEN Inputs page};
+  \node[wt] at (5.35,-0.62) {\textbf{EVGEN dataset}\\{\ttfamily\tiny epic:/EVGEN/EW\_BSM/LFV/pythia8.307-1.0/\\etau/18x275/q2\_100to2500}\\[3pt]\textbf{Files}\enspace 1\qquad\textbf{Events}\enspace 1,000,000\\[2pt]\textbf{RSE}\enspace EIC-XRD};
+  \node[bt] at (5.35,-3.45) {Register selected in Rucio};
+  \node[wf, draw=teal, line width=1.2pt, fill=tealpale] (w3) at (10.4,0) {}; \node[wb, fill=teal] at (10.4,0) {3\enspace PCS mints the task};
+  \node[wt] at (10.55,-0.62) {API + personal token; each write shown first\\[4pt]\textbf{tags}\enspace{\color{amberdk}p7500} physics,\\{\color{amberdk}e110} generator, s11 sim, r11 reco\\[3pt]$\to$ \textbf{physics config} pc6849\\[2pt]$+$ \textbf{prod config} 20\\[2pt]$\to$ \textbf{task 8858}, draft};
+  % row 2 (right to left)
+  \node[wf] (w4) at (10.4,-4.2) {}; \node[wb] at (10.4,-4.2) {4\enspace Task 8858 page};
+  \node[wt] at (10.55,-4.82) {{\ttfamily\tiny ...p7500.e110.s11.r11}\\[2pt]{\color{teal}\textbf{submitted}}\\[4pt]{\begin{tabular}{@{}lll@{}}\textbf{Try}&\textbf{JEDI task}&\textbf{Status}\\ \hline 1&42156&finished\end{tabular}}\\[4pt]retry failures \textperiodcentered{} rerun as .tryN};
+  \node[bt] at (10.55,-7.65) {Submit to PanDA};
+  \node[wf] (w5) at (5.2,-4.2) {}; \node[wb] at (5.2,-4.2) {5\enspace Status grids};
+  \node[wt] at (5.35,-4.82) {\textbf{EW\_BSM / LFV}, one cell per sample};
+  \node[fill=okbg, draw=teal!60, minimum width=4.2cm, minimum height=1.05cm, align=center, font=\small, anchor=north west] at (5.4,-5.45) {\textbf{0.98M / 1.00M}\enspace 26.07.3};
+  \node[wt] at (5.35,-6.85) {delivered = events counted in Rucio, latest try of each chunk};
+  % PCS name card
+  \node[draw=amber, line width=1pt, fill=amberpale, rounded corners=3pt, minimum width=4.6cm, minimum height=3.6cm, anchor=north west] (nm) at (0,-4.2) {};
+  \node[font=\small\bfseries, text=amberdk, anchor=north west, text width=4.3cm, align=left] at (0.15,-4.33) {PCS\\[1pt]{\scriptsize Physics Configuration System}};
+  \node[wt] at (0.15,-5.3) {builds each production from versioned tags and gives it one name, in PCS, PanDA and Rucio:\\[4pt]{\ttfamily\tiny group.EIC.26.07.3.epic\_craterlake.}\\{\ttfamily\tiny\bfseries p7500.e110.s11.r11}};
+  % flow
+  \draw[fl] ($(w1.east)+(0,-1.5)$) -- ($(w2.west)+(0,-1.5)$);
+  \draw[fl] ($(w2.east)+(0,-1.5)$) -- ($(w3.west)+(0,-1.5)$);
+  \draw[fl] (w3.south) -- (w4.north);
+  \draw[fl] ($(w4.west)+(0,-1.5)$) -- ($(w5.east)+(0,-1.5)$);
+\end{tikzpicture}}\\[3pt]
+{\tiny\color{muted}Drawn from the epicprod page templates with task 8858's real values; not screenshots.}
+\note{(80 s) Here is how the design looks from an operator's chair, with one real request. One: a physics group asks for a sample on the Request Production page, here lepton-flavour-violating e to tau at 18 by 275, one million events. Two: the generator files go into Rucio as an EVGEN dataset, registered from the EVGEN inputs page. Three: PCS, the Physics Configuration System, mints the production. Through its API with a personal token, the operator's agent creates the tags, physics p7500 and generator e110 with the campaign's simulation and reconstruction tags; together these make physics configuration pc6849, bound to production configuration 20, which says how to run it. Every write is shown before it is sent, and the result is task 8858 as a draft. The composed name carries all of it and is the same in PCS, PanDA and Rucio. Four: once marked ready it goes to PanDA; the task page records each try, here JEDI task 42156, finished overnight, with one-click retry or rerun. Five: the status grid shows what was delivered, counted from Rucio: 981,578 of one million events.}
 \end{frame}
 
 % ======================================================= 5 overview
@@ -305,21 +284,24 @@
 
 % ======================================================= 9 develop
 \begin{frame}{Assist with software development}{DEVELOP}
-{\fontsize{60}{60}\selectfont\bfseries\color{ink}97\%}\\[4pt]
-{\small of commits carry an AI co-author: 2,233 of 2,311 in the two main repositories, Aug--Nov 2026}\\[8pt]
+{\fontsize{36}{36}\selectfont\bfseries\color{ink}97\%}\enspace{\small of commits have an AI co-author (2,233 of 2,311, Aug--Nov 2026)}\\[4pt]
 \begin{tikzpicture}
-  \fill[line, rounded corners=6pt] (0,0) rectangle (12,0.45);
-  \fill[teal, rounded corners=6pt] (0,0) rectangle (11.6,0.45);
-\end{tikzpicture}\\[14pt]
+  \fill[line, rounded corners=4pt] (0,0) rectangle (14.4,0.28);
+  \fill[teal, rounded corners=4pt] (0,0) rectangle (13.93,0.28);
+\end{tikzpicture}\\[8pt]
 \centering
-\resizebox{\linewidth}{!}{%
+\resizebox{!}{3.75cm}{%
 \begin{tikzpicture}
-  \node[box=3.8cm, minimum height=1.5cm] (d) at (0,0) {\head{Developer directs}one person, one or more Claude Code sessions};
-  \node[box=3.8cm, minimum height=1.5cm] (g) at (5,0) {\head{Agent does}writes, deploys, runs test jobs, traces failures};
-  \node[hot=3.8cm, minimum height=1.5cm] (k) at (10,0) {\head{Docs and skills}each session starts from them, so they must hold what a developer needs};
+  \node[box=3.8cm, minimum height=1.35cm] (d) at (0,0) {\head{Developer directs}one person, one or more Claude Code sessions};
+  \node[box=3.8cm, minimum height=1.35cm] (g) at (5,0) {\head{Agent does}writes, deploys, runs test jobs, traces failures};
+  \node[hot=3.8cm, minimum height=1.35cm] (k) at (10,0) {\head{Docs and skills}each session starts from them};
   \draw[arr] (d) -- (g); \draw[arr] (g) -- (k);
+  \node[font=\scriptsize\bfseries, text=teal, anchor=west] at (-2.0,-1.25) {EVERY CHANGE IS PROVEN BEFORE PRODUCTION, ON TEST PATHS ONLY};
+  \node[box=3.8cm, minimum height=1.35cm, anchor=north] at (0,-1.5) {\head{Site canary}a small probe job on every queue, feeding its health check};
+  \node[box=3.8cm, minimum height=1.35cm, anchor=north] at (5,-1.5) {\head{Payload canary}one real job runs a pull request's payload before merge};
+  \node[box=3.8cm, minimum height=1.35cm, anchor=north] at (10,-1.5) {\head{Trial task}a \texttt{.trial} copy of a new task, kept out of production metrics};
 \end{tikzpicture}}
-\note{(70 s) Agents also build the system. Over the three months to mid-November, about 97 percent of commits to the two main repositories carry an AI co-author, mostly Claude Code directed by a developer. They write and deploy code, run test jobs and fix production failures. Because each session starts from the repository docs and skills, the docs now have to carry what a new developer needs.}
+\note{(80 s) Agents also build the system. Over the three months to mid-November, about 97 percent of commits to the two main repositories carry an AI co-author, mostly Claude Code directed by a developer. They write and deploy code, run test jobs and trace production failures. Each session starts from the repository docs and skills, so the docs must carry what a new developer needs. Every change is proven before production, on test paths only. Site canaries are small probe jobs on every queue, and their results feed each queue's health. A payload canary runs one real job of a task with a pull request's payload; the Manitoba token upload change was proven this way on Grex on 1 December before merge. A trial task is a .trial copy of a new production task that writes to a TEST area and is kept out of production metrics; Lancaster's storage was proven with one before it took production work.}
 \end{frame}
 
 % ======================================================= 9b codemaps
