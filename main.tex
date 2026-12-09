@@ -169,23 +169,48 @@
 \note{(70 s) The central design principle is to separate AI reasoning from deterministic execution. An agent composes a proposal: an exact, validated action with its evidence. A person approves or denies it, and people decide what production should do: which tasks are ready, their priority, whether to rerun. The production operations agent, the only holder of production credentials, then executes and verifies. Every action is logged with who authorized it, and every model output with the model and prompt behind it. There is one bounded exception: the watcher may pause a task caught in a failure cascade on its own, because that is small and reversible.}
 \end{frame}
 
-% ======================================================= 5 overview
-\begin{frame}{What the agents do}{ROLES}
+% ======================================================= 5 ops path
+\begin{frame}{An operator's path: request to delivered events}{IN PRACTICE}
 \centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \tikzset{role/.style={box=4.1cm, minimum height=1.75cm, anchor=north}}
-  \node[role] at (0,0) {\kick{MONITOR}\head{Watch production}Wake on new problems, act or ask};
-  \node[role] at (4.8,0) {\kick{ASSESS}\head{Assess, report, propose}Nightly verdicts, validated actions};
-  \node[role] at (9.6,0) {\kick{DIAGNOSE}\head{Explain failures}From crash to finding};
-  \node[role] at (0,-2.5) {\kick{DEVELOP}\head{Build the system}Code, deploy, test};
-  \node[hot=4.1cm, minimum height=1.75cm, anchor=north] at (4.8,-2.5) {\kick{ANSWER}\head{DISpatcher}Community access in Mattermost};
-  \node[role] at (9.6,-2.5) {\kick{CONNECT}\head{TeamComms}Agents across people};
-\end{tikzpicture}}
-\note{(30 s) Here is the map for the next slides. Agents monitor production, assess campaigns and propose actions, diagnose job failures, develop the system itself, answer the community through DISpatcher, and connect people through their agents.}
+\resizebox{!}{6.15cm}{%
+\begin{tikzpicture}[>=Stealth,
+  wf/.style={draw=muted!70, line width=0.7pt, fill=card, rounded corners=3pt, minimum width=4.6cm, minimum height=3.6cm, anchor=north west},
+  wb/.style={fill=ink, text=paper, font=\small\bfseries, minimum width=4.6cm, minimum height=0.48cm, anchor=north west, inner sep=2pt, text width=4.45cm, align=left},
+  wt/.style={font=\scriptsize, text=body, anchor=north west, inner sep=0pt, text width=4.3cm, align=left},
+  bt/.style={fill=teal, text=card, font=\scriptsize\bfseries, rounded corners=2pt, inner sep=2.5pt, anchor=south west},
+  fl/.style={->, line width=1.6pt, draw=teal}]
+  % row 1
+  \node[wf] (w1) at (0,0) {}; \node[wb] at (0,0) {1\enspace Request Production page};
+  \node[wt] at (0.15,-0.62) {\textbf{Physics process}\enspace LFV e$\to\tau$\\[2pt]\textbf{Beams}\enspace 18x275\qquad\textbf{$Q^2$}\enspace 100--2500\\[2pt]\textbf{Generator}\enspace pythia8 8.307-1.0\\[2pt]\textbf{Events}\enspace 1,000,000};
+  \node[bt] at (0.15,-3.45) {Save revision};
+  \node[wf] (w2) at (5.2,0) {}; \node[wb] at (5.2,0) {2\enspace EVGEN Inputs page};
+  \node[wt] at (5.35,-0.62) {\textbf{EVGEN dataset}\\{\ttfamily\tiny epic:/EVGEN/EW\_BSM/LFV/pythia8.307-1.0/\\etau/18x275/q2\_100to2500}\\[3pt]\textbf{Files}\enspace 1\qquad\textbf{Events}\enspace 1,000,000\\[2pt]\textbf{RSE}\enspace EIC-XRD};
+  \node[bt] at (5.35,-3.45) {Register selected in Rucio};
+  \node[wf, draw=teal, line width=1.2pt, fill=tealpale] (w3) at (10.4,0) {}; \node[wb, fill=teal] at (10.4,0) {3\enspace PCS mints the task};
+  \node[wt] at (10.55,-0.62) {API + personal token; each write shown first\\[4pt]\textbf{tags}\enspace{\color{amberdk}p7500} physics,\\{\color{amberdk}e110} generator, s11 sim, r11 reco\\[3pt]$\to$ \textbf{physics config} pc6849\\[2pt]$+$ \textbf{prod config} 20\\[2pt]$\to$ \textbf{task 8858}, draft};
+  % row 2 (right to left)
+  \node[wf] (w4) at (10.4,-4.2) {}; \node[wb] at (10.4,-4.2) {4\enspace Task 8858 page};
+  \node[wt] at (10.55,-4.82) {{\ttfamily\tiny ...p7500.e110.s11.r11}\\[2pt]{\color{teal}\textbf{submitted}}\\[4pt]{\begin{tabular}{@{}lll@{}}\textbf{Try}&\textbf{JEDI task}&\textbf{Status}\\ \hline 1&42156&finished\end{tabular}}\\[4pt]retry failures \textperiodcentered{} rerun as .tryN};
+  \node[bt] at (10.55,-7.65) {Submit to PanDA};
+  \node[wf] (w5) at (5.2,-4.2) {}; \node[wb] at (5.2,-4.2) {5\enspace Status grids};
+  \node[wt] at (5.35,-4.82) {\textbf{EW\_BSM / LFV}, one cell per sample};
+  \node[fill=okbg, draw=teal!60, minimum width=4.2cm, minimum height=1.05cm, align=center, font=\small, anchor=north west] at (5.4,-5.45) {\textbf{0.98M / 1.00M}\enspace 26.07.3};
+  \node[wt] at (5.35,-6.85) {delivered = events counted in Rucio, latest try of each chunk};
+  % PCS name card
+  \node[draw=amber, line width=1pt, fill=amberpale, rounded corners=3pt, minimum width=4.6cm, minimum height=3.6cm, anchor=north west] (nm) at (0,-4.2) {};
+  \node[font=\small\bfseries, text=amberdk, anchor=north west, text width=4.3cm, align=left] at (0.15,-4.33) {PCS\\[1pt]{\scriptsize Physics Configuration System}};
+  \node[wt] at (0.15,-5.3) {builds each production from versioned tags and gives it one name, in PCS, PanDA and Rucio:\\[4pt]{\ttfamily\tiny group.EIC.26.07.3.epic\_craterlake.}\\{\ttfamily\tiny\bfseries p7500.e110.s11.r11}};
+  % flow
+  \draw[fl] ($(w1.east)+(0,-1.5)$) -- ($(w2.west)+(0,-1.5)$);
+  \draw[fl] ($(w2.east)+(0,-1.5)$) -- ($(w3.west)+(0,-1.5)$);
+  \draw[fl] (w3.south) -- (w4.north);
+  \draw[fl] ($(w4.west)+(0,-1.5)$) -- ($(w5.east)+(0,-1.5)$);
+\end{tikzpicture}}\\[3pt]
+{\tiny\color{muted}Drawn from the epicprod page templates with task 8858's real values; not screenshots.}
+\note{(80 s) Here is how the design looks from an operator's chair, with one real request. One: a physics group asks for a sample on the Request Production page, here lepton-flavour-violating e to tau at 18 by 275, one million events. Two: the generator files go into Rucio as an EVGEN dataset, registered from the EVGEN inputs page. Three: PCS, the Physics Configuration System, mints the production. Through its API with a personal token, the operator's agent creates the tags, physics p7500 and generator e110 with the campaign's simulation and reconstruction tags; together these make physics configuration pc6849, bound to production configuration 20, which says how to run it. Every write is shown before it is sent, and the result is task 8858 as a draft. The composed name carries all of it and is the same in PCS, PanDA and Rucio. Four: once marked ready it goes to PanDA; the task page records each try, here JEDI task 42156, finished overnight, with one-click retry or rerun. Five: the status grid shows what was delivered, counted from Rucio: 981,578 of one million events.}
 \end{frame}
 
-% ======================================================= 5 overview
+% ======================================================= 5b overview
 \begin{frame}{What the agents do}{ROLES}
 \centering
 \resizebox{\linewidth}{!}{%
@@ -195,10 +220,10 @@
   \node[role] at (4.8,0) {\kick{ASSESS}\head{Assess, report, propose}Nightly verdicts, validated actions};
   \node[role] at (9.6,0) {\kick{DIAGNOSE}\head{Explain failures}From crash to finding};
   \node[role] at (0,-2.5) {\kick{DEVELOP}\head{Build the system}Code, deploy, test};
-  \node[hot=4.1cm, minimum height=1.75cm, anchor=north] at (4.8,-2.5) {\kick{ANSWER}\head{DISpatcher}Community access in Mattermost};
+  \node[role] at (4.8,-2.5) {\kick{HELP USERS}\head{Find data}Search, grids, delivered files; also by chat};
   \node[role] at (9.6,-2.5) {\kick{CONNECT}\head{TeamComms}Agents across people};
 \end{tikzpicture}}
-\note{(30 s) Here is the map for the next slides. Agents monitor production, assess campaigns and propose actions, diagnose job failures, develop the system itself, answer the community through DISpatcher, and connect people through their agents.}
+\note{(30 s) Here is the map for the next slides. Agents monitor production, assess campaigns and propose actions, diagnose job failures, help develop the system itself, help collaborators find their data, and connect people through their agents.}
 \end{frame}
 
 % ======================================================= 6 monitor
