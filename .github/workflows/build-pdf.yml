@@ -31,13 +31,14 @@ jobs:
 
       - name: Publish the PDF to the pdf branch
         run: |
+          sudo chown -R "$(id -u):$(id -g)" .
           src_sha="$(git rev-parse --short HEAD)"
           mkdir -p /tmp/out && cp main.pdf /tmp/out/main.pdf
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan pdf-build
           git rm -rq --cached .
-          git clean -fdq -e /tmp/out
+          git clean -fdxq
           cp /tmp/out/main.pdf main.pdf
           printf '# Compiled deck\n\nBuilt from main at %s.\n\n[main.pdf](main.pdf)\n' "$src_sha" > README.md
           git add main.pdf README.md
