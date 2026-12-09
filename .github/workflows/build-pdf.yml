@@ -29,18 +29,24 @@ jobs:
           name: main-pdf
           path: main.pdf
 
+      - name: Render the cover slide as a preview image
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .
+          sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils >/dev/null
+          pdftoppm -png -r 80 -f 1 -l 1 -singlefile main.pdf cover
+
       - name: Publish the PDF to the pdf branch
         run: |
           sudo chown -R "$(id -u):$(id -g)" .
           src_sha="$(git rev-parse --short HEAD)"
-          mkdir -p /tmp/out && cp main.pdf /tmp/out/main.pdf
+          mkdir -p /tmp/out && cp main.pdf cover.png /tmp/out/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan pdf-build
           git rm -rq --cached .
           git clean -fdxq
-          cp /tmp/out/main.pdf main.pdf
+          cp /tmp/out/main.pdf /tmp/out/cover.png .
           printf '# Compiled deck\n\nBuilt from main at %s.\n\n[main.pdf](main.pdf)\n' "$src_sha" > README.md
-          git add main.pdf README.md
+          git add main.pdf cover.png README.md
           git commit -qm "PDF built from main ${src_sha}"
           git push -f origin pdf-build:pdf
