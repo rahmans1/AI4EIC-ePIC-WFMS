@@ -99,26 +99,11 @@
 % ======================================================= 2 context
 \begin{frame}{The ePIC computing model, exercised in production}{CONTEXT}
 \centering
-\stat{1.32B}{events delivered}\hfill
-\stat{525 TB}{stored}\hfill
-\stat{3.33M}{core-hours allocated}\hfill
-\stat{\textasciitilde5,200}{cores at peak, at once}\\[12pt]
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[font=\small\bfseries, text=teal, anchor=west] at (0,0.75) {COMPUTE};
-  \node[chip, text width=2.6cm, align=center] at (1.6,0) {Open Science Grid};
-  \node[chip, text width=2.6cm, align=center] at (4.8,0) {NERSC Perlmutter};
-  \node[chip, text width=2.6cm, align=center] at (8.0,0) {Google Cloud};
-  \node[chip, text width=2.6cm, align=center] at (11.2,0) {Grex, JLab, others};
-  \node[font=\small\bfseries, text=teal, anchor=west] at (0,-0.85) {DATA};
-  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (1.6,-1.6) {United States};
-  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (4.8,-1.6) {Canada};
-  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (8.0,-1.6) {United Kingdom};
-  \node[chip, text width=2.6cm, align=center, fill=tealpale, draw=teal] at (11.2,-1.6) {Taiwan};
-  \node[fill=ink, rounded corners=4pt, text=paper, font=\small\bfseries, minimum width=2.4cm, minimum height=2.3cm, align=center] at (14.4,-0.8) {PanDA\\[2pt]+\\[2pt]Rucio};
-\end{tikzpicture}}\\[8pt]
-\raggedright{\small\color{muted}July 2026 campaign, counted to 9 December 2026.}
-\note{(70 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, using 3.33 million allocated core-hours with about 5,200 cores at peak. Jobs run on the Open Science Grid, NERSC Perlmutter, Google Cloud and other resources; data sit at sites in the US, Canada, the UK and Taiwan. PanDA moves the work and Rucio the data. Running this needs automation, and that is where the AI layer comes in.}
+{\color{muted}\small 26.07 so far:}\quad{\large\bfseries\color{ink}1.32B} {\small events}\quad\textperiodcentered\quad{\large\bfseries\color{ink}525 TB}\quad\textperiodcentered\quad{\large\bfseries\color{ink}3.33M} {\small core-hours}\quad\textperiodcentered\quad{\large\bfseries\color{ink}\textasciitilde5,200} {\small peak cores}\\[8pt]
+\includegraphics[width=0.495\linewidth]{figures/compute_monthly.png}\hfill
+\includegraphics[width=0.495\linewidth]{figures/storage_per_campaign.png}\\[2pt]
+\raggedright{\tiny\color{muted}Jobs through PanDA; data through Rucio at sites in the US, Canada, the UK and Taiwan.}
+\note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Running at this scale needs automation, and that is where the AI layer comes in.}
 \end{frame}
 
 % ======================================================= 3 stack
