@@ -453,4 +453,34 @@
 \note{(60 s) To conclude. Diagnosis is faster: a crash becomes a checked finding overnight, and explained failures stop penalising healthy sites. We depend less on individual experts: knowledge lives in docs, tools and findings, and any agent can ask any other. And humans keep control: people approve every change to production, and only deterministic code holds the credentials. Next, two steps. User analysis workflows: running collaborators' analyses on delivered data through the same system; a first analysis job has already passed on the grid. And validation with Hydra: epicprod producing each campaign's validation plots, and Hydra, JLab's AI plot classifier, checking them against expert-labelled references. Code supplies the facts, the model supplies the judgment, and people decide. Thank you.}
 \end{frame}}
 
+% ======================================================= 15 references
+\newcommand{\reporow}[3]{\textbf{\color{ink}#1} & \href{https://#2}{\color{teal}\texttt{#2}} & {\color{muted}#3}\\}
+\newcommand{\repogroup}[1]{\multicolumn{3}{@{}l}{\rule{0pt}{2.1ex}\bfseries\color{teal}#1}\\}
+\begin{frame}{Repositories referenced}{REFERENCES}\vspace{-6pt}
+\centering
+{\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}l l l@{}}
+\repogroup{ePIC WFMS}
+\reporow{swf-epicprod}{github.com/BNLNPPS/swf-epicprod}{epicprod, PCS, payload \textperiodcentered{} slides 5, 7--9, 12}
+\reporow{swf-monitor}{github.com/BNLNPPS/swf-monitor}{website, MCP tools, ops agent, DISpatcher \textperiodcentered{} 3, 12}
+\reporow{corun-ai}{github.com/BNLNPPS/corun-ai}{LLM executions and artifacts \textperiodcentered{} 3, 8, 9}
+\reporow{wrangle-ai}{github.com/BNLNPPS/wrangle-ai}{LLM worker \textperiodcentered{} 3}
+\reporow{site-canary}{github.com/BNLNPPS/site-canary}{site canaries \textperiodcentered{} 11}
+\reporow{teamcomms-ai}{github.com/wenaus/teamcomms-ai}{TeamComms \textperiodcentered{} 13}
+\reporow{epic-wfms-docs}{github.com/eic/epic-wfms-docs}{WFMS documentation}
+\repogroup{PanDA, Rucio and code search}
+\reporow{bamboo}{github.com/PanDAWMS/bamboo}{code maps, PRs \#37, \#50--\#54 \textperiodcentered{} 10}
+\reporow{panda-server}{github.com/PanDAWMS/panda-server}{PanDA server \textperiodcentered{} 10}
+\reporow{panda-client}{github.com/PanDAWMS/panda-client}{PanDA client \textperiodcentered{} 10}
+\reporow{rucio}{github.com/rucio/rucio}{data management}
+\reporow{lxr-mcp-server}{github.com/BNLNPPS/lxr-mcp-server}{LXR code search for agents \textperiodcentered{} 9, 10}
+\repogroup{Validation}
+\reporow{Hydra}{code.jlab.org/epsci/hydra}{JLab AI plot classifier \textperiodcentered{} 14}
+\repogroup{This talk}
+\reporow{AI4EIC-ePIC-WFMS}{github.com/rahmans1/AI4EIC-ePIC-WFMS}{slides and plot scripts}
+\end{tabular}}
+\note{(not presented) The repositories behind every part of the talk, with the slides where each comes up.}
+\end{frame}
+
 \end{document}

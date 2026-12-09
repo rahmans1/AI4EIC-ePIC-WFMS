@@ -26,6 +26,7 @@ body:
         - "12 · For collaborators: find data, see what was delivered"
         - "13 · TeamComms: agents across people"
         - "14 · Conclusion"
+        - "15 · Repositories referenced"
         - "Whole deck"
     validations:
       required: true
