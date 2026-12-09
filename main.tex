@@ -99,11 +99,17 @@
 % ======================================================= 2 context
 \begin{frame}{The ePIC computing model, exercised in production}{CONTEXT}
 \centering
-{\color{muted}\small 26.07 so far:}\quad{\large\bfseries\color{ink}1.32B} {\small events}\quad\textperiodcentered\quad{\large\bfseries\color{ink}525 TB}\quad\textperiodcentered\quad{\large\bfseries\color{ink}3.33M} {\small core-hours}\quad\textperiodcentered\quad{\large\bfseries\color{ink}\textasciitilde5,200} {\small peak cores}\\[8pt]
-\includegraphics[width=0.495\linewidth]{figures/compute_monthly.png}\hfill
-\includegraphics[width=0.495\linewidth]{figures/storage_per_campaign.png}\\[2pt]
-\raggedright{\tiny\color{muted}Jobs through PanDA; data through Rucio at sites in the US, Canada, the UK and Taiwan.}
-\note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Running at this scale needs automation, and that is where the AI layer comes in.}
+{\color{muted}\small 26.07 so far:}\quad{\large\bfseries\color{ink}1.32B} {\small events}\quad\textperiodcentered\quad{\large\bfseries\color{ink}525 TB}\quad\textperiodcentered\quad{\large\bfseries\color{ink}3.33M} {\small core-hours}\quad\textperiodcentered\quad{\large\bfseries\color{ink}\textasciitilde5,200} {\small peak cores}\\[2pt]
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\linewidth]{figures/compute_monthly.png}
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\linewidth]{figures/storage_per_campaign.png}\\[1pt]
+\includegraphics[width=\linewidth]{figures/rse_usage.png}
+\end{column}
+\end{columns}
+\note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Below it, what Rucio holds today at each site against our quota: BNL and JLab carry most of it, ASGC in Taiwan holds older data and is closed to new production, Lancaster in the UK is in use, and Manitoba in Canada is being commissioned. Running at this scale needs automation, and that is where the AI layer comes in.}
 \end{frame}
 
 % ======================================================= 3 stack

@@ -48,7 +48,7 @@ fig.tight_layout(); fig.savefig(f'{OUT}/compute_monthly.png'); plt.close(fig)
 camp = ['25.01.1', '25.02.0', '25.03.1', '25.04.1', '25.05.0', '25.06.1', '25.07.0', '25.08.0', '25.10.X', '25.12.0',
         '26.02.0', '26.03.X', '26.04.1', '26.05.0', '26.06.0', '26.07.X']
 tb = [38.5, 43.5, 43.8, 46.4, 62.2, 59.8, 52.1, 54.3, 178.6, 105.0, 131.0, 78.0, 153.0, 118.0, 57.0, 525.0]
-fig, ax = plt.subplots(figsize=(5.6, 3.9), dpi=220)
+fig, ax = plt.subplots(figsize=(5.6, 2.6), dpi=220)
 for i, (c, v) in enumerate(zip(camp, tb)):
     last = i == len(camp) - 1
     ax.bar(i, v, width=0.72, color=('#E3F2EF' if last else ('#9FB6C0' if c.startswith('25') else '#2F6E8F')),
