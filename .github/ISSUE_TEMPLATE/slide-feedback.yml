@@ -14,7 +14,7 @@ body:
       options:
         - "1 · Title"
         - "2 · The ePIC computing model, exercised in production"
-        - "3 · The ePIC AI stack: a credential boundary"
+        - "3 · The ePIC AI stack: design"
         - "4 · AI proposes. People approve. Code executes."
         - "5 · What the agents do"
         - "6 · Monitor production"

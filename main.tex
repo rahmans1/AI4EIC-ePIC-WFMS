@@ -113,33 +113,33 @@
 \end{frame}
 
 % ======================================================= 3 stack
-\begin{frame}{The ePIC AI stack: a credential boundary}{ARCHITECTURE}
+\begin{frame}{The ePIC AI stack: design}{ARCHITECTURE}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[>=Stealth,
-  sub/.style={draw=line, fill=card, rounded corners=3pt, text width=2.85cm, align=center, inner sep=4pt, font=\scriptsize, text=body, minimum height=0.95cm}]
-  \node[fill=amberpale, draw=amber, rounded corners=4pt, text width=5.6cm, align=center, inner sep=4pt, font=\small] (exp) at (-3.6,3.75)
-    {\textbf{\color{amberdk}Production experts}\quad{\scriptsize operate, review, approve}};
-  \node[fill=amberpale, draw=amber, rounded corners=4pt, text width=5.6cm, align=center, inner sep=4pt, font=\small] (col) at (3.6,3.75)
-    {\textbf{\color{amberdk}ePIC collaboration}\quad{\scriptsize view, ask, request}};
-  \node[draw=teal, line width=1pt, fill=tealpale, rounded corners=6pt, minimum width=14.2cm, minimum height=1.75cm] (web) at (0,2.05) {};
-  \node[font=\small\bfseries, text=ink, anchor=north] at (0,2.9) {epicprod website (swf-monitor) \textperiodcentered{} \color{teal}holds no production credentials};
-  \node[sub] at (-5.25,1.72) {\textbf{Production pages}\\PanDA, PCS, campaigns};
-  \node[sub, fill=teal, draw=teal, text=card] at (-1.75,1.72) {\textbf{Context for the LLMs}\\112 MCP tools};
-  \node[sub] at (1.75,1.72) {\textbf{Agents read here}\\DISpatcher, watcher};
-  \node[sub] at (5.25,1.72) {\textbf{Results pushed back}\\to the browser (SSE)};
+  person/.style={fill=amberpale, draw=amber, rounded corners=4pt, text width=5.2cm, minimum height=1.0cm, align=center, inner sep=4pt, font=\small},
+  sub/.style={draw=line, fill=card, rounded corners=3pt, text width=2.9cm, align=center, inner sep=4pt, font=\scriptsize, text=body, minimum height=0.95cm},
+  exec/.style={rounded corners=6pt, text width=6.3cm, minimum height=1.55cm, align=center, inner sep=5pt, font=\small, anchor=north}]
+  \node[person] (exp) at (-3.6,3.85) {\textbf{\color{amberdk}Production experts}\\{\scriptsize operate, review, approve}};
+  \node[person] (col) at (3.6,3.85) {\textbf{\color{amberdk}ePIC collaboration}\\{\scriptsize view, ask, request}};
+  \node[draw=teal, line width=1pt, fill=tealpale, rounded corners=6pt, minimum width=14.2cm, minimum height=2.0cm] (web) at (0,2.05) {};
+  \node[font=\small\bfseries, text=ink, anchor=north] at (0,2.95) {epicprod website (swf-monitor) \textperiodcentered{} \color{teal}holds no production credentials};
+  \node[sub] at (-5.25,1.68) {\textbf{Production pages}\\PanDA and PCS views};
+  \node[sub, fill=teal, draw=teal, text=card] at (-1.75,1.68) {\textbf{Context for the LLMs}\\112 MCP tools};
+  \node[sub] at (1.75,1.68) {\textbf{Agents read here}\\DISpatcher \textperiodcentered{} watcher};
+  \node[sub] at (5.25,1.68) {\textbf{Results pushed back}\\to the browser (SSE)};
   \draw[->, line width=1.2pt, draw=ink] (exp) -- (exp|-web.north);
   \draw[->, line width=1.2pt, draw=ink] (col) -- (col|-web.north);
-  \draw[dashed, line width=1.6pt, draw=aldk] (-7.3,0.62) -- (7.3,0.62);
-  \node[fill=paper, font=\small\bfseries, text=aldk, inner sep=2pt] at (0,0.62) {Credential boundary: no production credential above this line};
-  \node[draw=ink!60, line width=1pt, fill=card, rounded corners=6pt, text width=6.4cm, align=center, inner sep=5pt, font=\small, anchor=north] (llm) at (-3.6,0)
-    {\textbf{\color{ink}corun-ai + wrangle-ai}\\{\scriptsize LLM executions \textperiodcentered{} LLM credentials only \textperiodcentered{} assessments, replies, reports stored with model and prompt}};
-  \node[draw=amber, line width=1.4pt, fill=amberpale, rounded corners=6pt, text width=6.4cm, align=center, inner sep=5pt, font=\small, anchor=north] (ops) at (3.6,0)
-    {\textbf{\color{amberdk}Production operations agent}\\{\scriptsize deterministic \textperiodcentered{} the only production credential holder: PanDA OIDC, Rucio x509, xrootd}\\[2pt]{\scriptsize\bfseries $\rightarrow$ PanDA / JEDI \textperiodcentered{} Rucio \textperiodcentered{} xrootd}};
-  \draw[->, line width=1.2pt, draw=ink] (-6.3,1.18) -- (-6.3,0) node[pos=0.85, left, font=\scriptsize]{LLM request};
-  \draw[->, line width=1.2pt, draw=aldk, dashed] (-0.9,0) -- (-0.9,1.18) node[pos=0.15, left, font=\scriptsize]{result};
-  \draw[->, line width=1.2pt, draw=ink] (0.9,1.18) -- (0.9,0) node[pos=0.85, right, font=\scriptsize]{approved action};
-  \draw[->, line width=1.2pt, draw=aldk, dashed] (6.3,0) -- (6.3,1.18) node[pos=0.15, right, font=\scriptsize]{done};
+  \draw[dashed, line width=1.6pt, draw=aldk] (-7.3,0.6) -- (7.3,0.6);
+  \node[fill=paper, font=\small\bfseries, text=aldk, inner sep=2pt] at (0,0.6) {Credential boundary: no production credential above this line};
+  \node[exec, draw=ink!60, line width=1pt, fill=card] (llm) at (-3.6,0) {\textbf{\color{ink}corun-ai + wrangle-ai}\\{\scriptsize LLM executions; LLM credentials only}\\{\scriptsize outputs stored with model and prompt}};
+  \node[exec, draw=amber, line width=1.4pt, fill=amberpale] (ops) at (3.6,0) {\textbf{\color{amberdk}Production operations agent}\\{\scriptsize deterministic; the only production credential holder}\\{\scriptsize\bfseries PanDA OIDC \textperiodcentered{} Rucio x509 \textperiodcentered{} xrootd}};
+  \draw[->, line width=1.2pt, draw=ink] (-6.6,1.1) -- (-6.6,0) node[pos=0.8, left, font=\scriptsize]{request};
+  \draw[->, line width=1.2pt, draw=aldk, dashed] (-5.7,0) -- (-5.7,1.1) node[pos=0.2, right, font=\scriptsize]{result};
+  \draw[->, line width=1.2pt, draw=ink] (5.7,1.1) -- (5.7,0) node[pos=0.8, left, font=\scriptsize]{approved action};
+  \draw[->, line width=1.2pt, draw=aldk, dashed] (6.6,0) -- (6.6,1.1) node[pos=0.2, right, font=\scriptsize]{done};
+  \node[fill=ink, rounded corners=4pt, text=paper, font=\scriptsize\bfseries, minimum width=6.3cm, minimum height=0.55cm, anchor=north] (svc) at (3.6,-1.75) {acts on PanDA / JEDI \textperiodcentered{} Rucio \textperiodcentered{} xrootd};
+  \draw[->, line width=1.2pt, draw=ink] (ops.south) -- (svc.north);
 \end{tikzpicture}}
 \note{(85 s) This is the one line that matters most. Everything above the red line, people's browsers, the epicprod website and the context the LLMs read through 112 MCP tools, holds no production credentials. Below it there are two executors. corun-ai and wrangle-ai run the LLM work and hold only LLM credentials; their outputs, assessments, replies, narratives and daily reports, are stored with model and prompt. The production operations agent is deterministic code and the only holder of production credentials: PanDA OIDC, Rucio x509 and xrootd. An approved action crosses the line as a queued operation, the agent runs and verifies it, and the result comes back as an event. So no model, and no web page, can touch PanDA or Rucio directly.}
 \end{frame}
