@@ -260,47 +260,49 @@
 % ======================================================= 9b codemaps
 \begin{frame}{In progress: code maps for failure tracing}{DIAGNOSE \textperiodcentered{} NEXT}
 \centering
-\resizebox{!}{6.35cm}{%
+{\small\textbf{\color{amberdk}Question:} what runs when an operator clicks \textbf{Submit} on an EVGEN task?}\\[1pt]
+{\scriptsize\color{muted}Code search (LXR, grep) for \texttt{submit\_evgen\_task}: 23 lines in 8 files, nothing linking sender to receiver.}\\[4pt]
+\resizebox{!}{5.45cm}{%
 \begin{tikzpicture}[>=Stealth,
-  hit/.style={font=\scriptsize\ttfamily, text=body, anchor=west, inner sep=0pt},
-  rec/.style={draw=line, fill=card, rounded corners=3pt, text width=3.15cm, align=left, inner sep=4pt, font=\scriptsize, minimum height=1.05cm},
-  fl/.style={->, line width=1.4pt, draw=teal}]
-  % question
-  \node[fill=amberpale, draw=amber, rounded corners=4pt, minimum width=16.2cm, inner sep=6pt, font=\normalsize] at (6.6,5.05)
-    {\textbf{\color{amberdk}Question:} what runs when an operator clicks \textbf{Submit} on an EVGEN task?};
-  % left: code search
-  \node[draw=muted!70, fill=card, rounded corners=4pt, minimum width=5.0cm, minimum height=5.95cm, anchor=north west] at (-1.5,4.35) {};
-  \node[fill=muted, text=card, font=\small\bfseries, minimum width=5.0cm, minimum height=0.5cm, anchor=north west] at (-1.5,4.35) {Code search (LXR, grep)};
-  \node[hit, font=\scriptsize\bfseries\ttfamily] at (-1.35,3.55) {"submit\_evgen\_task"};
-  \node[hit, font=\scriptsize\bfseries] at (-1.35,3.1) {swf-epicprod: 10 matches};
-  \node[hit] at (-1.2,2.75) {docs/CONTINUOUS\_PRODUCTION.md};
-  \node[hit] at (-1.2,2.45) {docs/EPICPROD\_OPS\_AGENT.md};
-  \node[hit] at (-1.2,2.15) {docs/JEDI\_INTEGRATION.md};
-  \node[hit] at (-1.2,1.85) {pcs/services.py};
-  \node[hit] at (-1.2,1.55) {swf\_epicprod/front.py};
-  \node[hit, font=\scriptsize\bfseries] at (-1.35,1.1) {swf-monitor: 13 matches};
-  \node[hit] at (-1.2,0.75) {agents/epicprod\_ops\_agent.py};
-  \node[hit] at (-1.2,0.45) {docs/SSE\_PUSH.md};
-  \node[hit] at (-1.2,0.15) {scripts/submit-evgen-task.py};
-  \node[font=\scriptsize, text=aldk, anchor=north west, text width=4.7cm] at (-1.35,-0.3) {23 lines in 8 files, docs and code mixed; which one sends and which receives is left to you};
-  % right: code map trail
-  \node[draw=teal, line width=1pt, fill=tealpale, rounded corners=5pt, minimum width=11.0cm, minimum height=2.45cm, anchor=north west] at (4.0,4.35) {};
-  \node[font=\small\bfseries, text=teal, anchor=north west] at (4.15,4.3) {swf-epicprod map};
-  \node[rec, anchor=north west] (r1) at (4.15,3.8) {\textbf{function}\\{\ttfamily\tiny prodtask\_submit\_request}\\{\color{muted}pcs/services.py}};
-  \node[rec, anchor=north west] (r2) at (7.65,3.8) {\textbf{message sent}\\{\ttfamily\tiny submit\_evgen\_task}};
-  \node[rec, anchor=north west, draw=amber, fill=amberpale] (r3) at (11.15,3.8) {\textbf{boundary, outbound}\\{\ttfamily\tiny /queue/epicprod.ops}};
-  \draw[fl] (r1) -- (r2); \draw[fl] (r2) -- (r3);
-  \node[draw=ink, line width=1pt, fill=card, rounded corners=5pt, minimum width=11.0cm, minimum height=2.45cm, anchor=north west] at (4.0,1.4) {};
-  \node[font=\small\bfseries, text=ink, anchor=north west] at (4.15,1.35) {swf-monitor map};
-  \node[rec, anchor=north west, draw=amber, fill=amberpale] (s3) at (11.15,0.85) {\textbf{boundary, inbound}\\{\ttfamily\tiny /queue/epicprod.ops}};
-  \node[rec, anchor=north west, text width=3.15cm] (s2) at (7.65,0.85) {\textbf{handler}\\{\ttfamily\tiny \_handle\_submit\_evgen\_task}\\{\color{muted}epicprod\_ops\_agent.py}};
-  \node[rec, anchor=north west, fill=ink, draw=ink, text=paper] (s1) at (4.15,0.85) {\textbf{EpicProdOpsAgent}\\the credentialed agent submits to PanDA};
-  \draw[fl] (s3) -- (s2); \draw[fl] (s2) -- (s1);
-  \draw[->, line width=2pt, draw=amberdk, dashed] (r3.south) -- node[left, font=\scriptsize\bfseries, text=amberdk, align=right]{binding joins the maps} (s3.north);
-  \node[font=\scriptsize, text=teal, anchor=north west, text width=10.4cm] at (4.15,-1.2) {three hops, each with its file and function, across two repositories; the PanDA and panda-client maps continue the trail into PanDA itself};
-\end{tikzpicture}}\\[4pt]
-\raggedright{\tiny\color{muted}bamboo: PanDA's AI assistant. Four maps, 200 crossings in \textasciitilde20 s; workflow code only so far. PanDAWMS/bamboo \#37 merged, \#50--\#54 open.}
-\note{(70 s) Today the crash study traces a frame to source with LXR, the EIC code index: a text search. Here is why we are building an alternative. Question: what runs when an operator clicks Submit on an EVGEN task? Searching for the message name gives 23 lines in 8 files across two repositories, docs and code mixed; which line sends and which receives is left to you. The code map, built by bamboo, PanDA's AI assistant, from the source without running it, answers with a trail: the function prodtask_submit_request in PCS sends the message submit_evgen_task through the queue epicprod.ops. That is where the swf-epicprod map ends. A binding joins it to the swf-monitor map, where the handler in the production operations agent receives it, and that agent submits to PanDA. With the PanDA maps bound in, the trail continues into PanDA's own code. For an agent tracing a failure, this is a structured fact instead of a search. Across four systems it finds 200 crossings in about 20 seconds. So far the maps cover the workflow code, not the physics software where most crashes happen. Five pull requests are open with the PanDA team.}
+  col/.style={rounded corners=5pt, minimum width=3.75cm, minimum height=7.6cm, anchor=north west, line width=1pt},
+  ch/.style={font=\small\bfseries, anchor=north, text width=3.5cm, align=center},
+  rec/.style={draw=line, fill=card, rounded corners=3pt, text width=3.3cm, align=left, inner sep=4pt, font=\scriptsize, minimum height=0.95cm, anchor=north},
+  dn/.style={->, line width=1.3pt, draw=teal},
+  bind/.style={->, line width=1.8pt, draw=amberdk},
+  gap/.style={->, line width=1.8pt, draw=muted, dashed}]
+  \node[col, draw=teal, fill=tealpale] at (0,4.45) {};   \node[ch, text=teal] at (1.875,4.38) {swf-epicprod map};
+  \node[col, draw=ink, fill=card] at (4.25,4.45) {};     \node[ch, text=ink] at (6.125,4.38) {swf-monitor map};
+  \node[col, draw=ink, fill=card] at (8.5,4.45) {};      \node[ch, text=ink] at (10.375,4.38) {panda-client map};
+  \node[col, draw=ink, fill=card] at (12.75,4.45) {};    \node[ch, text=ink] at (14.625,4.38) {PanDA server map};
+  % row 1-2: swf-epicprod
+  \node[rec] (a1) at (1.875,3.75) {\textbf{function}\enspace{\color{muted}pcs/services.py}\\{\ttfamily\tiny prodtask\_submit\_request}};
+  \node[rec, draw=amber, fill=amberpale] (a2) at (1.875,2.6) {\textbf{sends} {\ttfamily\tiny submit\_evgen\_task}\\to {\ttfamily\tiny /queue/epicprod.ops}};
+  \draw[dn] (a1) -- (a2);
+  % row 2-4: swf-monitor
+  \node[rec, draw=amber, fill=amberpale] (b1) at (6.125,2.6) {\textbf{receives} on\\{\ttfamily\tiny /queue/epicprod.ops}};
+  \node[rec] (b2) at (6.125,1.45) {\textbf{handler}, ops agent\\{\ttfamily\tiny \_handle\_submit\_evgen\_task}};
+  \node[rec, draw=muted, dashed, fill=paper] (b3) at (6.125,0.3) {\textbf{placeholder}: not scanned\\{\ttfamily\tiny scripts/submit-evgen-task.py}};
+  \draw[dn] (b1) -- (b2); \draw[dn, dashed, draw=muted] (b2) -- (b3);
+  % row 4: panda-client
+  \node[rec] (c1) at (10.375,0.3) {\textbf{called}\enspace{\ttfamily\tiny submit\_task}\\{\ttfamily\tiny $\to$ Client.insertTaskParams}};
+  \node[rec, draw=amber, fill=amberpale] (c2) at (10.375,-0.85) {\textbf{request}\\{\ttfamily\tiny POST /api/v1/task/submit}};
+  \draw[dn] (c1) -- (c2);
+  % row 5-6: PanDA server
+  \node[rec, draw=amber, fill=amberpale] (d1) at (14.625,-0.85) {\textbf{endpoint}\\{\ttfamily\tiny /api/v1/task/submit}};
+  \node[rec] (d2) at (14.625,-2.0) {\textbf{function}\enspace{\color{muted}pandaserver}\\{\ttfamily\tiny api/v1/task\_api.py :: submit}};
+  \draw[dn] (d1) -- (d2);
+  % joins between maps (horizontal)
+  \draw[bind] (a2.east) -- (b1.west);
+  \draw[gap] (b3.east) -- (c1.west);
+  \draw[bind] (c2.east) -- (d1.west);
+  % legend
+  \draw[bind] (0.2,-0.6) -- (0.95,-0.6); \node[font=\scriptsize, anchor=west] at (1.05,-0.6) {binding};
+  \node[font=\scriptsize, anchor=west, text width=3.0cm] at (0.2,-1.05) {found by \texttt{bind-maps}};
+  \draw[gap] (0.2,-1.6) -- (0.95,-1.6); \node[font=\scriptsize, anchor=west] at (1.05,-1.6) {placeholder};
+  \node[font=\scriptsize, anchor=west, text width=3.0cm] at (0.2,-2.05) {hop not mapped yet};
+  \node[font=\tiny, anchor=north west, text width=3.3cm, text=muted] at (0.2,-2.4) {bamboo: PanDA's AI assistant \textperiodcentered{} PRs \#50--\#54 open};
+\end{tikzpicture}}
+\note{(75 s) Today the crash study traces a frame to source with LXR, the EIC code index: a text search. Here is the alternative we are building with the PanDA team. Question: what runs when an operator clicks Submit on an EVGEN task? A text search for the message name gives 23 lines in 8 files across two repositories, with nothing linking sender to receiver. bamboo, PanDA's AI assistant, reads each code base into a map, and bind-maps joins the maps where one system calls another. In swf-epicprod, prodtask_submit_request sends submit_evgen_task to the queue epicprod.ops. The binding joins that to swf-monitor, where the production operations agent's handler receives it. The handler runs a submission script; scripts are not in the swf-monitor map yet, so that hop is a placeholder for now. The script calls panda-client's submit_task, which is insertTaskParams, a POST to /api/v1/task/submit; and that binding lands on the PanDA server function task_api.py submit. Each step names its file and function. Across four systems bind-maps finds 200 crossings in about 20 seconds. The maps cover the workflow code today, not the physics software where most crashes happen.}
 \end{frame}
 
 % ======================================================= 9 develop
