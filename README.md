@@ -3,6 +3,8 @@
 > [!TIP]
 > ### [📄 Open the slides (PDF) →](https://github.com/rahmans1/AI4EIC-ePIC-WFMS/blob/pdf/main.pdf)
 > Latest build, updated automatically on every push to `main` · [direct download](https://raw.githubusercontent.com/rahmans1/AI4EIC-ePIC-WFMS/pdf/main.pdf)
+>
+> **💬 [Give feedback on a slide](https://github.com/rahmans1/AI4EIC-ePIC-WFMS/issues/new?template=slide-feedback.yml)** · [see feedback so far](https://github.com/rahmans1/AI4EIC-ePIC-WFMS/issues?q=label%3Afeedback)
 
 <a href="https://github.com/rahmans1/AI4EIC-ePIC-WFMS/blob/pdf/main.pdf"><img src="https://raw.githubusercontent.com/rahmans1/AI4EIC-ePIC-WFMS/pdf/cover.png" alt="Cover slide of the deck. Click to open the PDF." width="640"></a>
 

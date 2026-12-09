@@ -1,0 +1,48 @@
+name: Slide feedback
+description: Comment on one slide of the AI4EIC deck
+title: "[Slide feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reviewing. [Open the slides (PDF)](https://github.com/rahmans1/AI4EIC-ePIC-WFMS/blob/pdf/main.pdf) in another tab. One slide per issue works best.
+  - type: dropdown
+    id: slide
+    attributes:
+      label: Slide
+      options:
+        - "1 · Title"
+        - "2 · One campaign, July to now"
+        - "3 · One MCP server for every agent"
+        - "4 · Three ways AI can act on production"
+        - "5 · The pressure front feeds every queue"
+        - "6 · Every 30 minutes, new problems wake an agent"
+        - "7 · Nightly verdict on every campaign"
+        - "8 · From a crash to a finding"
+        - "9 · Agents write almost all of the code"
+        - "10 · Ask, find, read, request"
+        - "11 · TeamComms"
+        - "12 · Code supplies the facts. The model supplies the judgment."
+        - "Whole deck"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of feedback
+      options:
+        - Wording
+        - Facts or numbers
+        - Diagram or layout
+        - Missing or unneeded content
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: Your feedback
+      description: What should change, and why? Suggested wording is welcome.
+    validations:
+      required: true
