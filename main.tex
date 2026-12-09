@@ -113,20 +113,35 @@
 \end{frame}
 
 % ======================================================= 3 stack
-\begin{frame}{The ePIC AI stack: a coordinating layer}{ARCHITECTURE}
+\begin{frame}{The ePIC AI stack: a credential boundary}{ARCHITECTURE}
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[layer/.style={rounded corners=5pt, minimum width=10.2cm, text width=9.8cm, minimum height=1.05cm, align=center, font=\small}]
-  \node[layer, fill=amberpale, draw=amber] (p) at (0,3.6) {\textbf{\color{amberdk}People}\quad operators \textperiodcentered{} developers \textperiodcentered{} collaborators};
-  \node[layer, fill=tealpale, draw=teal] (a) at (0,2.2) {\textbf{\color{ink}AI agents}\quad coding agents \textperiodcentered{} DISpatcher \textperiodcentered{} watcher \textperiodcentered{} assessments};
-  \node[layer, fill=teal, text=card] (m) at (0,0.8) {\textbf{Model Context Protocol}\quad 112 deterministic tools for every agent};
-  \node[layer, fill=ink, text=paper] (i) at (0,-0.6) {\textbf{Infrastructure}\quad PanDA \textperiodcentered{} Rucio \textperiodcentered{} configuration catalog \textperiodcentered{} logs \textperiodcentered{} state history};
-  \draw[arr] (p) -- (a); \draw[arr] (a) -- (m); \draw[arr] (m) -- (i);
-  \node[box=3.6cm, anchor=west] at (5.6,2.9) {\kick{AGENTS READ}live state through tools, never the systems directly};
-  \node[box=3.6cm, anchor=west] at (5.6,0.4) {\kick{AGENTS PRODUCE}assessments, reports, proposals, code};
-\end{tikzpicture}}\\[8pt]
-\raggedright{\scriptsize\color{muted}Snapper records each subsystem's state on change, so an agent can compare two moments. \textasciitilde70 tools are open to ePIC members with a personal token.}
-\note{(80 s) The AI stack is a coordinating layer. Agents never talk to PanDA or Rucio directly. They go through deterministic tools exposed with the Model Context Protocol: 112 of them, covering PanDA tasks, jobs and queues, both Rucio catalogs, the physics configuration catalog, logs and state history. From what they read, agents produce assessments, reports, proposals and code. About 70 tools are open to any ePIC member with their own LLM client.}
+\begin{tikzpicture}[>=Stealth,
+  sub/.style={draw=line, fill=card, rounded corners=3pt, text width=2.85cm, align=center, inner sep=4pt, font=\scriptsize, text=body, minimum height=0.95cm}]
+  \node[fill=amberpale, draw=amber, rounded corners=4pt, text width=5.6cm, align=center, inner sep=4pt, font=\small] (exp) at (-3.6,3.75)
+    {\textbf{\color{amberdk}Production experts}\quad{\scriptsize operate, review, approve}};
+  \node[fill=amberpale, draw=amber, rounded corners=4pt, text width=5.6cm, align=center, inner sep=4pt, font=\small] (col) at (3.6,3.75)
+    {\textbf{\color{amberdk}ePIC collaboration}\quad{\scriptsize view, ask, request}};
+  \node[draw=teal, line width=1pt, fill=tealpale, rounded corners=6pt, minimum width=14.2cm, minimum height=1.75cm] (web) at (0,2.05) {};
+  \node[font=\small\bfseries, text=ink, anchor=north] at (0,2.9) {epicprod website (swf-monitor) \textperiodcentered{} \color{teal}holds no production credentials};
+  \node[sub] at (-5.25,1.72) {\textbf{Production pages}\\PanDA, PCS, campaigns};
+  \node[sub, fill=teal, draw=teal, text=card] at (-1.75,1.72) {\textbf{Context for the LLMs}\\112 MCP tools};
+  \node[sub] at (1.75,1.72) {\textbf{Agents read here}\\DISpatcher, watcher};
+  \node[sub] at (5.25,1.72) {\textbf{Results pushed back}\\to the browser (SSE)};
+  \draw[->, line width=1.2pt, draw=ink] (exp) -- (exp|-web.north);
+  \draw[->, line width=1.2pt, draw=ink] (col) -- (col|-web.north);
+  \draw[dashed, line width=1.6pt, draw=aldk] (-7.3,0.62) -- (7.3,0.62);
+  \node[fill=paper, font=\small\bfseries, text=aldk, inner sep=2pt] at (0,0.62) {Credential boundary: no production credential above this line};
+  \node[draw=ink!60, line width=1pt, fill=card, rounded corners=6pt, text width=6.4cm, align=center, inner sep=5pt, font=\small, anchor=north] (llm) at (-3.6,0)
+    {\textbf{\color{ink}corun-ai + wrangle-ai}\\{\scriptsize LLM executions \textperiodcentered{} LLM credentials only \textperiodcentered{} assessments, replies, reports stored with model and prompt}};
+  \node[draw=amber, line width=1.4pt, fill=amberpale, rounded corners=6pt, text width=6.4cm, align=center, inner sep=5pt, font=\small, anchor=north] (ops) at (3.6,0)
+    {\textbf{\color{amberdk}Production operations agent}\\{\scriptsize deterministic \textperiodcentered{} the only production credential holder: PanDA OIDC, Rucio x509, xrootd}\\[2pt]{\scriptsize\bfseries $\rightarrow$ PanDA / JEDI \textperiodcentered{} Rucio \textperiodcentered{} xrootd}};
+  \draw[->, line width=1.2pt, draw=ink] (-6.3,1.18) -- (-6.3,0) node[pos=0.85, left, font=\scriptsize]{LLM request};
+  \draw[->, line width=1.2pt, draw=aldk, dashed] (-0.9,0) -- (-0.9,1.18) node[pos=0.15, left, font=\scriptsize]{result};
+  \draw[->, line width=1.2pt, draw=ink] (0.9,1.18) -- (0.9,0) node[pos=0.85, right, font=\scriptsize]{approved action};
+  \draw[->, line width=1.2pt, draw=aldk, dashed] (6.3,0) -- (6.3,1.18) node[pos=0.15, right, font=\scriptsize]{done};
+\end{tikzpicture}}
+\note{(85 s) This is the one line that matters most. Everything above the red line, people's browsers, the epicprod website and the context the LLMs read through 112 MCP tools, holds no production credentials. Below it there are two executors. corun-ai and wrangle-ai run the LLM work and hold only LLM credentials; their outputs, assessments, replies, narratives and daily reports, are stored with model and prompt. The production operations agent is deterministic code and the only holder of production credentials: PanDA OIDC, Rucio x509 and xrootd. An approved action crosses the line as a queued operation, the agent runs and verifies it, and the result comes back as an event. So no model, and no web page, can touch PanDA or Rucio directly.}
 \end{frame}
 
 % ======================================================= 4 principle
@@ -234,6 +249,34 @@
   \draw[arr] (d) -- (g); \draw[arr] (g) -- (k);
 \end{tikzpicture}}
 \note{(70 s) Agents also build the system. Over the three months to mid-November, about 97 percent of commits to the two main repositories carry an AI co-author, mostly Claude Code directed by a developer. They write and deploy code, run test jobs and fix production failures. Because each session starts from the repository docs and skills, the docs now have to carry what a new developer needs.}
+\end{frame}
+
+% ======================================================= 9b codemaps
+\begin{frame}{In progress: code maps for agents}{BAMBOO CODEMAP}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[>=Stealth, map/.style={box=2.7cm, minimum height=0.75cm, align=center, font=\small}]
+  \node[map] (m1) at (0,1.65) {\textbf{PanDA server}};
+  \node[map] (m2) at (0,0.55) {\textbf{panda-client}};
+  \node[map, fill=tealpale, draw=teal] (m3) at (0,-0.55) {\textbf{swf-epicprod}};
+  \node[map, fill=tealpale, draw=teal] (m4) at (0,-1.65) {\textbf{swf-monitor}};
+  \node[font=\scriptsize\bfseries, text=teal] at (0,2.45) {FOUR CODE MAPS};
+  \node[fill=teal, rounded corners=5pt, text=card, align=center, minimum width=2.6cm, minimum height=1.6cm] (bind) at (4.0,0) {{\small\bfseries bind-maps}\\{\scriptsize match each ``I use''}\\{\scriptsize to an ``I offer''}};
+  \foreach \m in {m1,m2,m3,m4} \draw[->, line width=1.2pt, draw=teal] (\m.east) -- (bind.west);
+  \node[fill=ink, rounded corners=5pt, text=paper, align=center, minimum width=2.4cm, minimum height=1.6cm] (out) at (7.35,0) {{\fontsize{22}{24}\selectfont\bfseries 200}\\{\scriptsize crossings, in \textasciitilde20 s}};
+  \draw[->, line width=1.4pt, draw=teal] (bind) -- (out);
+  \node[box=4.6cm, anchor=west, font=\scriptsize] at (8.9,1.85) {\kick{MATCHED}56/56 client requests \textperiodcentered{} 16/18 PanDA tables \textperiodcentered{} 10 message types};
+  \node[box=4.6cm, anchor=west, font=\scriptsize] at (8.9,0.05) {\kick{EXAMPLE}``Why is this task in draft?'' 12 writers $\to$ 6 functions, each with its conditions};
+  \node[warm=4.6cm, anchor=west, font=\scriptsize] at (8.9,-1.75) {{\scriptsize\bfseries\color{amberdk}UNMATCHED IS NOT BROKEN}\\[2pt]115 uses unbound, each with a stated reason};
+\end{tikzpicture}}\\[4pt]
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[hot=4.2cm, minimum height=0.9cm, font=\scriptsize] at (0,0) {\kick{VALUE \textperiodcentered{} AGENTS}code facts from a map, not a text search};
+  \node[hot=4.2cm, minimum height=0.9cm, font=\scriptsize] at (4.75,0) {\kick{VALUE \textperiodcentered{} SAFER CHANGE}a PanDA table or API change gets a listed blast radius};
+  \node[box=4.2cm, minimum height=0.9cm, font=\scriptsize] at (9.5,0) {\kick{NEXT \textperiodcentered{} PROPOSED}drift check: rebuild and re-bind on every change};
+\end{tikzpicture}}\\[2pt]
+\raggedright{\tiny\color{muted}bamboo is PanDA's AI assistant \textperiodcentered{} PanDAWMS/bamboo \#37 merged, \#50--\#54 open}
+\note{(70 s) Work in progress with the PanDA team. bamboo, PanDA's AI assistant, builds a code map: a structured summary of a code base, read from source without running it, of who writes what and where it crosses into another system. We wrote map plugins for swf-epicprod, swf-monitor and panda-client, and a bind-maps step that ties one map's "I use this" to another's "I offer this". Across the four systems it finds 200 crossings in about 20 seconds: every one of 56 client requests lands on a PanDA endpoint, 16 of 18 PanDA tables our applications query are matched, and 10 message types reach their handler. The value for agents is facts about the code from a map instead of a text search: "why is this task in draft" becomes six functions with their conditions. And a PanDA schema or API change gets a listed blast radius before it breaks operations. The shared recognizers are merged; five PRs are open for review.}
 \end{frame}
 
 % ======================================================= 10 dispatcher
