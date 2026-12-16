@@ -109,14 +109,24 @@
 \begin{frame}{The ePIC computing model, exercised in production}{CONTEXT}
 \centering
 {\color{muted}\small 26.07 so far:}\quad{\large\bfseries\color{ink}1.32B} {\small events}\quad\textperiodcentered\quad{\large\bfseries\color{ink}525 TB}\quad\textperiodcentered\quad{\large\bfseries\color{ink}3.33M} {\small core-hours}\quad\textperiodcentered\quad{\large\bfseries\color{ink}\textasciitilde5,200} {\small peak cores}\\[1pt]
-{\small\color{body}Overall compute efficiency:\enspace{\bfseries\color{aldk}24\%} in July\enspace$\rightarrow$\enspace{\bfseries\color{teal}94\%} in November\enspace{\footnotesize\color{muted}(successful / all ended core-hours)}}\\[1pt]
-\begin{columns}[T,totalwidth=0.75\textwidth]
-\begin{column}{0.375\textwidth}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.385\textwidth}
 \includegraphics[width=\linewidth]{figures/compute_monthly.png}
 \end{column}
-\begin{column}{0.375\textwidth}
+\begin{column}{0.385\textwidth}
 \includegraphics[width=\linewidth]{figures/storage_per_campaign.png}\\[1pt]
 \includegraphics[width=\linewidth]{figures/rse_usage.png}
+\end{column}
+\begin{column}{0.2\textwidth}
+\vspace{2pt}
+\begin{tikzpicture}
+\node[draw=teal, line width=1pt, fill=tealpale, rounded corners=4pt, inner sep=5pt, text width=\linewidth-12pt, align=center, font=\scriptsize, text=body]{%
+{\footnotesize\bfseries\color{ink}Overall compute efficiency}\\[5pt]
+{\large\bfseries\color{aldk}24\%}\\[-1pt]{\scriptsize in July}\\[2pt]
+{\normalsize$\downarrow$}\\[2pt]
+{\large\bfseries\color{teal}94\%}\\[-1pt]{\scriptsize in November}\\[5pt]
+{\tiny\color{muted}successful / all ended core-hours}};
+\end{tikzpicture}
 \end{column}
 \end{columns}
 \vspace{-7pt}
