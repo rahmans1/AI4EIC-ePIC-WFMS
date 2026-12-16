@@ -109,16 +109,18 @@
 \begin{frame}{The ePIC computing model, exercised in production}{CONTEXT}
 \centering
 {\color{muted}\small 26.07 so far:}\quad{\large\bfseries\color{ink}1.32B} {\small events}\quad\textperiodcentered\quad{\large\bfseries\color{ink}525 TB}\quad\textperiodcentered\quad{\large\bfseries\color{ink}3.33M} {\small core-hours}\quad\textperiodcentered\quad{\large\bfseries\color{ink}\textasciitilde5,200} {\small peak cores}\\[2pt]
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
+\begin{columns}[T,totalwidth=0.8\textwidth]
+\begin{column}{0.4\textwidth}
 \includegraphics[width=\linewidth]{figures/compute_monthly.png}
 \end{column}
-\begin{column}{0.5\textwidth}
+\begin{column}{0.4\textwidth}
 \includegraphics[width=\linewidth]{figures/storage_per_campaign.png}\\[1pt]
 \includegraphics[width=\linewidth]{figures/rse_usage.png}
 \end{column}
 \end{columns}
-\note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Below it, what Rucio holds today at each site against our quota: BNL and JLab carry most of it, ASGC in Taiwan holds older data and is closed to new production, Lancaster in the UK is in use, and Manitoba in Canada is being commissioned. Running at this scale needs automation, and that is where the AI layer comes in.}
+\vspace{-2pt}
+\begin{tikzpicture}\node[fill=ink, rounded corners=4pt, text width=\linewidth-16pt, inner sep=5pt, text=paper, font=\small, align=center]{\textbf{\color{mint}Why AI:} scaling ePIC production across heterogeneous computing resources requires increasingly automated operations, without a proportional increase in human effort.};\end{tikzpicture}
+\note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Below it, what Rucio holds today at each site against our quota: BNL and JLab carry most of it, ASGC in Taiwan holds older data and is closed to new production, Lancaster in the UK is in use, and Manitoba in Canada is being commissioned. Scaling ePIC production across these heterogeneous resources requires increasingly automated operations, without a proportional increase in human effort. That is the motivation for the AI layer.}
 \end{frame}
 
 % ======================================================= 3 stack
@@ -441,16 +443,17 @@
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
   \node[font=\small\bfseries, text=tealpale, anchor=west] at (-2.15,1.2) {WHAT IT CHANGES};
-  \node[cardx=4.3cm] at (0,0.7) {\kick{FASTER DIAGNOSIS}crash to finding overnight; explained failures don't block healthy sites};
-  \node[cardx=4.3cm] at (5,0.7) {\kick{LESS EXPERT-DEPENDENT}knowledge in docs, tools and findings; any agent can ask any other};
-  \node[cardx=4.3cm] at (10,0.7) {\kick{HUMANS KEEP CONTROL}people approve every change to production; only deterministic code holds credentials};
-  \node[font=\small\bfseries, text=tealpale, anchor=west] at (-2.15,-1.75) {NEXT STEPS};
-  \node[cardx=6.8cm, fill=amberpale] at (1.25,-2.1) {{\scriptsize\bfseries\color{amberdk}USER ANALYSIS WORKFLOWS}\\[2pt]collaborators' analyses run on delivered data through the same system; a first analysis job has passed on the grid};
-  \node[cardx=6.8cm, fill=amberpale] at (8.75,-2.1) {{\scriptsize\bfseries\color{amberdk}VALIDATION WITH HYDRA}\\[2pt]epicprod makes each campaign's validation plots; Hydra, JLab's AI plot classifier, checks them against expert-labelled references};
+  \node[cardx=2.95cm, minimum height=2.05cm, font=\footnotesize] at (-0.475,0.7) {\kick{FASTER DIAGNOSIS}crash to finding overnight; explained failures don't block healthy sites};
+  \node[cardx=2.95cm, minimum height=2.05cm, font=\footnotesize] at (3.175,0.7) {\kick{SHARED KNOW-HOW}fewer expert bottlenecks: docs, tools and findings; any agent can ask any other};
+  \node[cardx=2.95cm, minimum height=2.05cm, font=\footnotesize] at (6.825,0.7) {\kick{DATA WITHIN REACH}any collaborator finds a sample and its files, by search or by asking};
+  \node[cardx=2.95cm, minimum height=2.05cm, font=\footnotesize] at (10.475,0.7) {\kick{PEOPLE IN CONTROL}people retain control over production operations; only code holds credentials};
+  \node[font=\small\bfseries, text=tealpale, anchor=west] at (-2.15,-2.0) {NEXT STEPS};
+  \node[cardx=6.8cm, fill=amberpale] at (1.25,-2.35) {{\scriptsize\bfseries\color{amberdk}USER ANALYSIS WORKFLOWS}\\[2pt]any collaborator's analysis runs on delivered data through the same system; a first analysis job has passed on the grid};
+  \node[cardx=6.8cm, fill=amberpale] at (8.75,-2.35) {{\scriptsize\bfseries\color{amberdk}VALIDATION WITH HYDRA}\\[2pt]epicprod makes each campaign's validation plots; Hydra, JLab's AI plot classifier, checks them against expert-labelled references};
 \end{tikzpicture}}\\[14pt]
 {\small\color{card}Code supplies the facts. The model supplies the judgment. People decide.}\\[8pt]
 \raggedright{\scriptsize\color{tealpale}epic-wfms-docs.readthedocs.io \textperiodcentered{} epic-devcloud.org/prod}
-\note{(60 s) To conclude. Diagnosis is faster: a crash becomes a checked finding overnight, and explained failures stop penalising healthy sites. We depend less on individual experts: knowledge lives in docs, tools and findings, and any agent can ask any other. And humans keep control: people approve every change to production, and only deterministic code holds the credentials. Next, two steps. User analysis workflows: running collaborators' analyses on delivered data through the same system; a first analysis job has already passed on the grid. And validation with Hydra: epicprod producing each campaign's validation plots, and Hydra, JLab's AI plot classifier, checking them against expert-labelled references. Code supplies the facts, the model supplies the judgment, and people decide. Thank you.}
+\note{(60 s) To conclude. Diagnosis is faster: a crash becomes a checked finding overnight, and explained failures stop penalising healthy sites. We depend less on individual experts: knowledge lives in docs, tools and findings, and any agent can ask any other. The whole collaboration gains: any collaborator can find a sample and the files behind it, by search or by asking. And humans keep control: people retain control over production operations, and only deterministic code holds the credentials. Next, two steps. User analysis workflows, the next gain for the collaboration: running collaborators' analyses on delivered data through the same system; a first analysis job has already passed on the grid. And validation with Hydra: epicprod producing each campaign's validation plots, and Hydra, JLab's AI plot classifier, checking them against expert-labelled references. Code supplies the facts, the model supplies the judgment, and people decide. Thank you.}
 \end{frame}}
 
 % ======================================================= 15 references
