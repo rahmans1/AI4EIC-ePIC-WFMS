@@ -109,11 +109,11 @@
 \begin{frame}{The ePIC computing model, exercised in production}{CONTEXT}
 \centering
 {\color{muted}\small 26.07 so far:}\quad{\large\bfseries\color{ink}1.32B} {\small events}\quad\textperiodcentered\quad{\large\bfseries\color{ink}525 TB}\quad\textperiodcentered\quad{\large\bfseries\color{ink}3.33M} {\small core-hours}\quad\textperiodcentered\quad{\large\bfseries\color{ink}\textasciitilde5,200} {\small peak cores}\\[1pt]
-\begin{columns}[T,totalwidth=\textwidth]
-\begin{column}{0.385\textwidth}
+\begin{columns}[T,totalwidth=0.95\textwidth]
+\begin{column}{0.36\textwidth}
 \includegraphics[width=\linewidth]{figures/compute_monthly.png}
 \end{column}
-\begin{column}{0.385\textwidth}
+\begin{column}{0.36\textwidth}
 \includegraphics[width=\linewidth]{figures/storage_per_campaign.png}\\[1pt]
 \includegraphics[width=\linewidth]{figures/rse_usage.png}
 \end{column}
@@ -129,7 +129,7 @@
 \end{tikzpicture}
 \end{column}
 \end{columns}
-\vspace{-7pt}
+\vspace{3pt}
 \begin{tikzpicture}\node[fill=ink, rounded corners=4pt, text width=\linewidth-16pt, inner sep=4pt, text=paper, font=\small, align=center]{\textbf{\color{mint}Why AI:} scaling ePIC production across heterogeneous computing resources requires increasingly automated operations, without a proportional increase in human effort.};\end{tikzpicture}
 \note{(75 s) ePIC exercises its computing model through large-scale simulation productions. The July campaign alone has delivered 1.32 billion events and 525 terabytes, with 3.33 million allocated core-hours and about 5,200 cores at peak. Left: monthly core-hours since 2025. The volume is similar year to year, but the mix changed: from mostly opportunistic OSG to NERSC Perlmutter, the Manitoba Grex cluster and Google Cloud. Right: storage per campaign. 26.07 alone is 525 terabytes, about ten times a typical 2025 campaign, and 1.7 petabytes over sixteen campaigns. Below it, what Rucio holds today at each site against our quota: BNL and JLab carry most of it, ASGC in Taiwan holds older data and is closed to new production, Lancaster in the UK is in use, and Manitoba in Canada is being commissioned. Over the same months our overall compute efficiency, successful core-hours over the core-hours of all ended production jobs, went from 24 percent in July to 94 percent in November: July was 244 thousand successful of 1.02 million core-hours while new sites were being brought in; November was 159 of 170 thousand, a smaller month. Scaling ePIC production across these heterogeneous resources requires increasingly automated operations, without a proportional increase in human effort. That is the motivation for the AI layer.}
 \end{frame}
